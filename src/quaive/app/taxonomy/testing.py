@@ -1,0 +1,49 @@
+# -*- coding: utf-8 -*-
+from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
+from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
+from plone.app.testing import applyProfile
+from plone.app.testing import FunctionalTesting
+from plone.app.testing import IntegrationTesting
+from plone.app.testing import PloneSandboxLayer
+from plone.testing import z2
+
+import quaive.app.taxonomy
+
+
+class QuaiveAppTaxonomyLayer(PloneSandboxLayer):
+
+    defaultBases = (PLONE_APP_CONTENTTYPES_FIXTURE,)
+
+    def setUpZope(self, app, configurationContext):
+        # Load any other ZCML that is required for your tests.
+        # The z3c.autoinclude feature is disabled in the Plone fixture base
+        # layer.
+        self.loadZCML(package=quaive.app.taxonomy)
+
+    def setUpPloneSite(self, portal):
+        applyProfile(portal, 'quaive.app.taxonomy:default')
+
+
+QUAIVE_APP_TAXONOMY_FIXTURE = QuaiveAppTaxonomyLayer()
+
+
+QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING = IntegrationTesting(
+    bases=(QUAIVE_APP_TAXONOMY_FIXTURE,),
+    name='QuaiveAppTaxonomyLayer:IntegrationTesting'
+)
+
+
+QUAIVE_APP_TAXONOMY_FUNCTIONAL_TESTING = FunctionalTesting(
+    bases=(QUAIVE_APP_TAXONOMY_FIXTURE,),
+    name='QuaiveAppTaxonomyLayer:FunctionalTesting'
+)
+
+
+QUAIVE_APP_TAXONOMY_ACCEPTANCE_TESTING = FunctionalTesting(
+    bases=(
+        QUAIVE_APP_TAXONOMY_FIXTURE,
+        REMOTE_LIBRARY_BUNDLE_FIXTURE,
+        z2.ZSERVER_FIXTURE
+    ),
+    name='QuaiveAppTaxonomyLayer:AcceptanceTesting'
+)
