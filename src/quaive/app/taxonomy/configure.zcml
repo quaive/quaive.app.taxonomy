@@ -8,6 +8,7 @@
 
   <includeDependencies package="." />
 
+  <include package=".adapters" />
   <include package=".browser" />
 
 

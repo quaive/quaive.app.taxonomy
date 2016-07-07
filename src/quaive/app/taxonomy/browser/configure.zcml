@@ -17,4 +17,13 @@
       directory="static"
       />
 
+  <browser:page
+    name="document-browser"
+    for="*"
+    class=".document_browser.DocumentBrowserView"
+    template="templates/document-browser.pt"
+    layer="..interfaces.IQuaiveAppTaxonomyLayer"
+    permission="zope2.View"
+  />
+
 </configure>

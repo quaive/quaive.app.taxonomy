@@ -1,0 +1,146 @@
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:tal="http://xml.zope.org/namespaces/tal"
+  xmlns:metal="http://xml.zope.org/namespaces/metal"
+  xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+  lang="en"
+  metal:use-macro="context/main_template/macros/master"
+  i18n:domain="ploneintranet">
+  <body>
+    <metal:content fill-slot="content">
+        <div id="application-body"
+             class="application- application-document-browser"
+            >
+          <div id="document-body">
+            <div id="document-content" class="">
+              <div class="application-welcome-info">
+                <article class="pat-rich" id="boilerplate-document-browser-introduction">
+                  <a href="help/instruction.txt" class="pat-inject" data-pat-inject="target: #boilerplate-document-browser-introduction; trigger: autoload; data-type: markdown">Thank you for using Document browser!</a>
+                  **Thank you for using Document browser!** With Document browser you can browse documents based on a taxonomy across workspaces.
+                </article>
+              </div>
+            </div>
+          </div>
+          <aside class="left sidebar">
+            <div id="sidebar-content">
+              <div class="item-selector mode-follow" id="document-selector">
+
+                <div class="button-bar functions buttons-1" id="document-selector-functions">
+                  <div class="quick-functions">
+                      <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a>
+                  </div>
+                </div>
+
+                <form class="search-box pat-inject pat-autosubmit" action="/feedback/contacts-search-results-cor.html#document-selector-items">
+                  <label>
+                      <input name="" type="search" placeholder="Search" />
+                      <button type="submit">Search</button>
+                  </label>
+                </form>
+
+                <form class="search-result taxonomy  pat-inject" data-pat-inject="target: body::after" action="/feedback/batch-rename.html#content" id="document-selector-items">
+                  <fieldset class="checklist pat-checklist taxonomy ">
+
+                    <!-- document-browser-root -->
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/01" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">01</em></strong>
+                            <br>
+                            <dfn class="byline">Organisation Zweckverband</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/02" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">02</em></strong>
+                            <br>
+                            <dfn class="byline">Abstimmungen und Wahlen</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/03" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">03</em></strong>
+                            <br>
+                            <dfn class="byline">Behörden und Institutionen</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/04" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">04</em></strong>
+                            <br>
+                            <dfn class="byline">Finanzen, Versicherungen, Besoldungen, Entschädigungen</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/05" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">05</em></strong>
+                            <br>
+                            <dfn class="byline">Trägerschaften / Beiträge, Projekte</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/06" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">06</em></strong>
+                            <br>
+                            <dfn class="byline">Liegenschaften</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/07" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">07</em></strong>
+                            <br>
+                            <dfn class="byline">Personelles</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/08" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">08</em></strong>
+                            <br>
+                            <dfn class="byline">Verwaltung, Geschäftsstelle</dfn>
+                        </a>
+                    </label>
+
+                    <label class="item group register has-description">
+                        <input name="" type="radio" />
+                        <a href="/09" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                            <strong class="title"><em  class="highlight">09</em></strong>
+                            <br>
+                            <dfn class="byline">Verbandsgemeinden</dfn>
+                        </a>
+                    </label>
+
+                  </fieldset>
+                  <!--         
+                      <div class="button-bar bottom form-submit pat-bumper">
+                          <button type="submit" class="pat-button close-panel">Save</button>
+                          <button type="reset" class="pat-button close-panel">Cancel</button>
+                      </div>
+                   -->
+                </form>
+              </div>
+              <ul class="sidebar-extras">
+                  <li class="item">
+                      <a href="/apps/document-browser/" class="icon-help-circle">Read the manual</a>
+                  </li>
+              </ul>
+            </div>          
+          </aside>
+        </div>
+    </metal:content>
+  </body>
+</html>

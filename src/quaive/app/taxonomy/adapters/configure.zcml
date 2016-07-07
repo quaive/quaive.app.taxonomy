@@ -1,0 +1,12 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    i18n_domain="quaive.app.taxonomy">
+
+  <adapter
+    factory=".app_tiles.TaxonomyTile"
+    provides="ploneintranet.layout.interfaces.IAppTile"
+    for="*"
+    name="document-browser"
+  />
+
+</configure>
