@@ -6,25 +6,27 @@
 quaive.app.taxonomy
 ==============================================================================
 
-Tell me what your product does
+A taxonomy browser for ploneintranet
 
 Features
 --------
 
-- Can be bullet points
+- Allows browsing through a hierarchical taxonomy
+- Supports search on taxonomy and on content within
+- Dedicated search and group view for each taxonomy term
 
 
-Examples
---------
+Background
+----------
 
-This add-on can be seen in action at the following sites:
-- Is there a page on the internet where everybody can see the features?
+The app has been discussed and specified at
+- https://github.com/quaive/ploneintranet.prototype/issues/272
 
 
 Documentation
 -------------
 
-Full documentation for end users can be found in the "docs" folder, and is also available online at http://docs.plone.org/foo/bar
+Full documentation for end users can be found in the "docs" folder, and is also available online at http://docs.quaive.net
 
 
 Translations
@@ -32,7 +34,7 @@ Translations
 
 This product has been translated into
 
-- Klingon (thanks, K'Plai)
+- German (thanks, Angela Merkel)
 
 
 Installation
@@ -56,14 +58,14 @@ Contribute
 
 - Issue Tracker: https://github.com/collective/quaive.app.taxonomy/issues
 - Source Code: https://github.com/collective/quaive.app.taxonomy
-- Documentation: https://docs.plone.org/foo/bar
+- Documentation: https://docs.quaive.net
 
 
 Support
 -------
 
 If you are having issues, please let us know.
-We have a mailing list located at: project@example.com
+We have a mailing list located at: ploneintranet-dev@groups.io
 
 
 License
