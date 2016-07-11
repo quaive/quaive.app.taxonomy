@@ -18,10 +18,10 @@
       />
 
   <browser:page
-    name="document-browser"
+    name="app-document-browser"
     for="*"
     class=".document_browser.DocumentBrowserView"
-    template="templates/document-browser.pt"
+    template="templates/app-document-browser.pt"
     layer="..interfaces.IQuaiveAppTaxonomyLayer"
     permission="zope2.View"
   />

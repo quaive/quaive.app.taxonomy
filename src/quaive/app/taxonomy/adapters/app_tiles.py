@@ -1,7 +1,7 @@
 # coding=utf-8
 from AccessControl.unauthorized import Unauthorized
 from ploneintranet.layout.adapters.app_tiles import BaseTile
-from quaive.app.audit import _
+from quaive.app.taxonomy import _
 
 
 class TaxonomyTile(BaseTile):

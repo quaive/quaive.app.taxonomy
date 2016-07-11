@@ -15,8 +15,7 @@
             <div id="document-content" class="">
               <div class="application-welcome-info">
                 <article class="pat-rich" id="boilerplate-document-browser-introduction">
-                  <a href="help/instruction.txt" class="pat-inject" data-pat-inject="target: #boilerplate-document-browser-introduction; trigger: autoload; data-type: markdown">Thank you for using Document browser!</a>
-                  **Thank you for using Document browser!** With Document browser you can browse documents based on a taxonomy across workspaces.
+                  <strong>Thank you for using Document browser!</strong> With Document browser you can browse documents based on a taxonomy across workspaces.
                 </article>
               </div>
             </div>
@@ -42,7 +41,7 @@
                   <fieldset class="checklist pat-checklist taxonomy ">
 
                     <!-- document-browser-root -->
-
+<span tal:replace="view/vocabulary"/>
                     <label class="item group register has-description">
                         <input name="" type="radio" />
                         <a href="/01" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
@@ -135,7 +134,7 @@
               </div>
               <ul class="sidebar-extras">
                   <li class="item">
-                      <a href="/apps/document-browser/" class="icon-help-circle">Read the manual</a>
+                      <a href="@@app-document-browser" class="icon-help-circle">Read the manual</a>
                   </li>
               </ul>
             </div>          
