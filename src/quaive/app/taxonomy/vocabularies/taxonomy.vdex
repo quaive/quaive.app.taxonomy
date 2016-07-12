@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vdex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.imsglobal.org/xsd/imsvdex_v1p0" xsi:schemaLocation="http://www.imsglobal.org/imsvdex_v1p0 imsvdex_v1p0.xsd" profileType="lax" orderSignificant="true">
-  <vocabIdentifier>registratur_sv</vocabIdentifier>
+  <vocabIdentifier>taxonomy</vocabIdentifier>
   <vocabName>
     <langstring language="de">Registratur Stadtverband</langstring>
   </vocabName>

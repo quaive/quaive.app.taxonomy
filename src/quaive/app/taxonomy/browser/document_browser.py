@@ -1,9 +1,7 @@
 # coding=utf-8
-# from plone import api
-# from plone.memoize.view import memoize
 from Products.Five.browser import BrowserView
-# from ploneintranet.core import ploneintranetCoreMessageFactory as _
 from zope.component import getUtility
+from zope.component.interfaces import ComponentLookupError
 from zope.schema.interfaces import IVocabularyFactory
 
 import logging
@@ -17,7 +15,9 @@ class DocumentBrowserView(BrowserView):
     def __call__(self):
         ''' '''
         vocabulary_name = self.request.get('vocabulary', 'taxonomy')
-        factory = getUtility(IVocabularyFactory, vocabulary_name)
-        if not factory:
+        try:
+            factory = getUtility(IVocabularyFactory, vocabulary_name)
+            self.vocabulary = factory(None)
+        except ComponentLookupError:
             self.vocabulary = None
-        self.vocabulary = factory(None)
+        return self.index()
