@@ -38,11 +38,12 @@ setup(
     include_package_data=True,
     zip_safe=False,
     install_requires=[
-        'plone.api',
         'Products.GenericSetup>=1.8.2',
+        'collective.vdexvocabulary',
+        'plone.api',
+        'ploneintranet',
         'setuptools',
         'z3c.jbot',
-        'collective.vdexvocabulary'
     ],
     extras_require={
         'test': [
@@ -53,6 +54,7 @@ setup(
             'plone.testing>=5.0.0',
             'plone.app.contenttypes',
             'plone.app.robotframework[debug]',
+            'ploneintranet[solr]',
         ],
     },
     entry_points="""
