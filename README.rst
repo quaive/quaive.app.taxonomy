@@ -50,7 +50,14 @@ Install quaive.app.taxonomy by adding it to your buildout::
         quaive.app.taxonomy
 
 
-and then running ``bin/buildout``
+Your Quaive instance will need to register a vdex vocabulary and add the identifier of that vocabulary to the solr index configuration.
+
+Run buildout to update your instance: ``bin/buildout``
+
+Add the vocabulary identifier to following registry entries::
+
+  ploneintranet.search.filter_fields
+  ploneintranet.search.facet_fields
 
 
 Contribute

@@ -9,14 +9,61 @@
   <body>
     <metal:content fill-slot="content">
       <div id="application-body"
-           class="application- application-document-browser">
+           class="application- application-document-browser"
+           tal:define="term_id python:request.get('term-id');
+                       current_term view/current_term">
         <div id="document-body">
-          <div id="document-content" class="">
-            <div class="application-welcome-info">
+          <div id="document-content">
+            <div class="application-welcome-info" tal:condition="not:term_id">
               <article class="pat-rich" id="boilerplate-document-browser-introduction">
                 <strong>Thank you for using Document browser!</strong> With Document browser you can browse documents based on a taxonomy across workspaces.
               </article>
             </div>
+
+            <article class="document register pat-rich"
+                     tal:condition="term_id">
+              <section class="group-header" tal:condition="term_id">
+                <h1 class="group-title">
+                  <em class="highlight">${current_term/value}</em>
+                </h1>
+                <p class="byline">${current_term/title}</p>
+              </section>
+
+              <div id="person-documents">
+                <form action="${context/absolute_url}/@@grouped_taxonomy_search.tile?term-id=${term_id}"
+                      class="pat-inject pat-autosubmit canvas-toolbar"
+                      data-pat-inject="source: #search-result; target: #search-result;"
+                      style="float:left;"
+                      >
+                  <label class="pat-select bare pat-inject">
+                    <select name="by_date">
+                      <option value="" i18n:translate="">Group by first letter</option>
+                      <option value="1" i18n:translate="" >Group by date</option>
+                    </select>
+                  </label>
+                  <input type="hidden"
+                         name="${view/vocabulary_name}"
+                         value="${term_id}"
+                         />
+                </form>
+                <form action="${context/absolute_url}/@@search#search-result"
+                      class="pat-inject pat-autosubmit canvas-toolbar"
+                      data-pat-inject="source: #search-result; target: #search-result;">
+                  <input type="search"
+                         name="SearchableText"
+                         size="38"
+                         placeholder="${view/search_placeholder}"
+                         />
+                  <input type="hidden"
+                         name="${view/vocabulary_name}"
+                         value="${term_id}"
+                         />
+                </form>
+
+                <div data-tile="${context/absolute_url}/@@grouped_taxonomy_search.tile"/>
+
+              </div>
+            </article>
           </div>
         </div>
         <aside class="left sidebar">
@@ -44,7 +91,6 @@
                 <fieldset class="checklist pat-checklist taxonomy ">
 
                   <div class="introduction register-intro has-description"
-                       tal:define="current_term view/current_term"
                        tal:condition="current_term">
                     <h4 class="title">
                       <em class="highlight">${current_term/value}</em>

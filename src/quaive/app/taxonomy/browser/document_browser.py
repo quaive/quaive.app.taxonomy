@@ -1,9 +1,14 @@
 # coding=utf-8
 from Products.Five.browser import BrowserView
+from plone import api
+from plone.app.blocks.interfaces import IBlocksTransformEnabled
+from plone.memoize.view import memoize
+from ploneintranet.layout.browser.grouped_search import GroupedSearchTile
 from ploneintranet.search.interfaces import ISiteSearch
 from quaive.app.taxonomy import _
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
+from zope.interface import implements
 from zope.schema.interfaces import IVocabularyFactory
 
 import logging
@@ -12,6 +17,7 @@ log = logging.getLogger(__name__)
 
 
 class DocumentBrowserView(BrowserView):
+    implements(IBlocksTransformEnabled)
 
     term_id = None
 
@@ -37,19 +43,6 @@ class DocumentBrowserView(BrowserView):
                 []
 
     @property
-    def search_results(self):
-        search = getUtility(ISiteSearch)
-        if self.vocabulary_name in search.facet_fields:
-            return search.query(
-                filters={self.vocabulary_name: self.term_id}, step=9999)
-        else:
-            log.error(
-                'There is no search facet for the vocabulary named: {}'
-                .format(self.vocabulary_name)
-            )
-            return []
-
-    @property
     def breadcrumb(self):
         app_url = self.context.absolute_url() + '/@@app-document-browser'
         if not self.term_id:
@@ -71,7 +64,35 @@ class DocumentBrowserView(BrowserView):
         if self.term_id and self.term_id in self.vocabulary:
             return self.vocabulary.getTerm(self.term_id)
 
+    @property
     def search_placeholder(self):
         term = self.current_term
         if term:
             return "Search within '{}'".format(term.value)
+
+
+class TaxonomySearchTile(GroupedSearchTile):
+
+    @memoize
+    def search_results(self):
+        vocabulary_name = self.request.get('vocabulary', 'taxonomy')
+        term_id = self.request.get('term-id')
+        search_util = getUtility(ISiteSearch)
+        if vocabulary_name not in search_util.facet_fields:
+            log.error(
+                'There is no search facet for the vocabulary named: {}'
+                .format(vocabulary_name)
+            )
+            return []
+        else:
+            pt = api.portal.get_tool('portal_types')
+            types = [
+                t for t in pt.keys() if t not in self._types_not_to_search_for
+            ]
+            return search_util.query(
+                filters={
+                    'portal_type': types,
+                    vocabulary_name: term_id,
+                },
+                step=9999,
+            )
