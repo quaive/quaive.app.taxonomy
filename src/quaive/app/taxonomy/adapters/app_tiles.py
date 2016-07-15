@@ -7,7 +7,8 @@ from quaive.app.taxonomy import _
 class TaxonomyTile(BaseTile):
     key = 'document-browser'
     title = _('document_browser', 'Document Browser')
-    path = '@@document-browser'
+    path = '@@app-document-browser?vocabulary=taxonomy'
+    view_path = '@@app-document-browser'
     position = 80
     modal = ''
 
@@ -18,7 +19,15 @@ class TaxonomyTile(BaseTile):
         If he can the tile will be enabled
         '''
         try:
-            self.context.restrictedTraverse(self.path)
+            self.context.restrictedTraverse(self.view_path)
+        except Unauthorized:
+            return 'disabled'
+        return ''
+
+    @property
+    def not_found(self):
+        try:
+            self.context.restrictedTraverse(self.view_path)
         except Unauthorized:
             return 'disabled'
         return ''
