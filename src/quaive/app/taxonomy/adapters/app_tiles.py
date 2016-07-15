@@ -20,7 +20,7 @@ class TaxonomyTile(BaseTile):
         '''
         try:
             self.context.restrictedTraverse(self.view_path)
-        except Unauthorized:
+        except (Unauthorized, AttributeError):
             return 'disabled'
         return ''
 
@@ -28,6 +28,6 @@ class TaxonomyTile(BaseTile):
     def not_found(self):
         try:
             self.context.restrictedTraverse(self.view_path)
-        except Unauthorized:
+        except (Unauthorized, AttributeError):
             return 'disabled'
         return ''
