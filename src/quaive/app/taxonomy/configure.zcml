@@ -9,7 +9,6 @@
 
   <includeDependencies package="." />
 
-  <include package=".adapters" />
   <include package=".browser" />
 
   <include package="collective.vdexvocabulary" file="meta.zcml" />

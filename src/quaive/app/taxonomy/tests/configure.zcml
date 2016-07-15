@@ -8,6 +8,13 @@
   <include package="collective.vdexvocabulary" />
   <vdex:treevocabulary directory="vocabularies" />
 
+  <adapter
+      factory="quaive.app.taxonomy.adapters.app_tiles.TaxonomyTile"
+      provides="ploneintranet.layout.interfaces.IAppTile"
+      for="*"
+      name="document-browser"
+      />
+
   <genericsetup:registerProfile
       name="testing"
       title="Quaive App Taxonomy: -- [Layout: Testing]"

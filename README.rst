@@ -59,6 +59,8 @@ Add the vocabulary identifier to following registry entries::
   ploneintranet.search.filter_fields
   ploneintranet.search.facet_fields
 
+Add an adapter to configure an app tile, see quaive/app/taxonomy/tests/configure.zcml for an example.
+
 
 Contribute
 ----------
