@@ -36,9 +36,11 @@
                       style="float:left;"
                       >
                   <label class="pat-select bare pat-inject">
-                    <select name="by_date">
-                      <option value="" i18n:translate="">Group by first letter</option>
-                      <option value="1" i18n:translate="" >Group by date</option>
+                    <select name="group-by">
+                      <option value="first-letter" i18n:translate="">Group by first letter</option>
+                      <option value="workspace" i18n:translate="" >Group by workspace</option>
+                      <option value="author" i18n:translate="" >Group by author</option>
+                      <option value="date" i18n:translate="" >Group by date</option>
                     </select>
                   </label>
                   <input type="hidden"
