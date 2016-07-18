@@ -5,7 +5,7 @@ Changelog
 1.0a2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Improved testing, better handling of values
 
 
 1.0a1 (2016-07-16)
