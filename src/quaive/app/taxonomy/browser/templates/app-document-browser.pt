@@ -85,17 +85,17 @@
                   <a tal:condition="breadcrumb" href="${breadcrumb/url}" class="button icon-left-open pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions">${breadcrumb/title}</a>
                 </tal:breadcrumb>
 
-                <div class="quick-functions">
-                  <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a>
-                </div>
+                <!-- <div class="quick-functions"> -->
+                <!--   <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a> -->
+                <!-- </div> -->
               </div>
 
-              <form class="search-box pat-inject pat-autosubmit" action="/feedback/contacts-search-results-cor.html#document-selector-items">
-                <label>
-                  <input name="" type="search" placeholder="Search" />
-                  <button type="submit">Search</button>
-                </label>
-              </form>
+              <!-- <form class="search-box pat-inject pat-autosubmit" action="/feedback/contacts-search-results-cor.html#document-selector-items"> -->
+              <!--   <label> -->
+              <!--     <input name="" type="search" placeholder="Search" /> -->
+              <!--     <button type="submit">Search</button> -->
+              <!--   </label> -->
+              <!-- </form> -->
 
               <form class="search-result taxonomy  pat-inject" data-pat-inject="target: body::after" action="/feedback/batch-rename.html#content" id="document-selector-items">
                 <fieldset class="checklist pat-checklist taxonomy ">
