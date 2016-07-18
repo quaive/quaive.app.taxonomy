@@ -19,10 +19,7 @@ log = logging.getLogger(__name__)
 class DocumentBrowserView(BrowserView):
     implements(IBlocksTransformEnabled)
 
-    term_id = None
-
     def __call__(self):
-        self.term_id = self.request.get('term-id')
         self.vocabulary_name = self.request.get('vocabulary', 'taxonomy')
         try:
             factory = getUtility(IVocabularyFactory, self.vocabulary_name)
@@ -32,10 +29,17 @@ class DocumentBrowserView(BrowserView):
         return self.index()
 
     @property
+    def term_id(self):
+        term_id = self.request.get('term-id')
+        if term_id:
+            if term_id in self.vocabulary:
+                return term_id
+
+    @property
     def terms(self):
         if not self.term_id:
             return self.vocabulary
-        elif self.term_id in self.vocabulary:
+        else:
             term = self.vocabulary.getTerm(self.term_id)
             try:
                 return self.vocabulary[term]
@@ -44,7 +48,7 @@ class DocumentBrowserView(BrowserView):
 
     @property
     def breadcrumb(self):
-        app_url = self.context.absolute_url() + '/@@app-document-browser'
+        app_url = self.request.getURL() + '?vocabulary=' + self.vocabulary_name
         if not self.term_id:
             return None
         else:
@@ -55,20 +59,20 @@ class DocumentBrowserView(BrowserView):
             else:
                 parent_term = term_path[-2]
                 return {
-                    'url': app_url + '?term-id=' + parent_term,
+                    'url': app_url + '&term-id=' + parent_term,
                     'title': parent_term,
                 }
 
     @property
     def current_term(self):
-        if self.term_id and self.term_id in self.vocabulary:
+        if self.term_id:
             return self.vocabulary.getTerm(self.term_id)
 
     @property
     def search_placeholder(self):
         term = self.current_term
         if term:
-            return "Search within '{}'".format(term.value)
+            return u"Search within '{}'".format(term.value)
 
 
 class TaxonomySearchTile(GroupedSearchTile):
