@@ -48,7 +48,11 @@ class DocumentBrowserView(BrowserView):
 
     @property
     def breadcrumb(self):
-        app_url = self.request.getURL() + '?vocabulary=' + self.vocabulary_name
+        app_url = (
+            self.context.absolute_url() +
+            '/@@app-document-browser?vocabulary=' +
+            self.vocabulary_name
+        )
         if not self.term_id:
             return None
         else:

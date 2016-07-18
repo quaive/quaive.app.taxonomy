@@ -9,7 +9,7 @@ from zope.schema.interfaces import IVocabularyFactory
 from plone.app.testing import login
 
 
-class TestDocumentBrowserView(TestCase):
+class TaxonomyViewsTestBase(TestCase):
 
     layer = QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 
@@ -27,11 +27,14 @@ class TestDocumentBrowserView(TestCase):
         self.doc1_1 = api.content.create(
             self.portal, 'Document', id='one_dot_one', testvocab='1.1')
 
+
+class TestDocumentBrowserView(TaxonomyViewsTestBase):
+
     def test_default_terms(self):
         self.assertEqual(self.view.terms, self.view.vocabulary)
 
     def test_sub_terms(self):
-        self.view.term_id = '1'
+        self.request['term-id'] = '1'
         self.assertEqual(
             self.view.terms, self.view.vocabulary[self.view.current_term])
 
@@ -39,31 +42,49 @@ class TestDocumentBrowserView(TestCase):
         self.assertEqual(self.view.breadcrumb, None)
 
     def test_first_level_breadcrumb(self):
-        self.view.term_id = '1'
+        self.request['term-id'] = '1'
         self.assertEqual(
-            self.view.breadcrumb,
-            {'url': 'http://nohost/plone/@@app-document-browser',
-             'title': u'Document browser'}
+            self.view.breadcrumb, {
+                'url': (
+                    'http://nohost/plone/@@app-document-browser'
+                    '?vocabulary=testvocab'
+                ),
+                'title': u'Document browser'
+            }
         )
 
     def test_second_level_breadcrumb(self):
-        self.view.term_id = '1.1'
+        self.request['term-id'] = '1.1'
         self.assertEqual(
-            self.view.breadcrumb,
-            {'url': 'http://nohost/plone/@@app-document-browser?term-id=1',
-             'title': '1'}
+            self.view.breadcrumb, {
+                'url': (
+                    'http://nohost/plone/@@app-document-browser'
+                    '?vocabulary=testvocab&term-id=1'
+                ),
+                'title': '1'
+            }
         )
+
+
+class TestTaxonomySearchTile(TaxonomyViewsTestBase):
+
+    def setUp(self):
+        super(TestTaxonomySearchTile, self).setUp()
+        self.tile = getMultiAdapter(
+            (self.portal, self.request), name='grouped_taxonomy_search.tile')
 
     def test_top_level_search_results(self):
         login(self.portal, TEST_USER_NAME)
-        self.view.term_id = '1'
-        self.assertTrue(self.view.search_results.total_results == 1)
-        result_obj = self.view.search_results.results.next().getObject()
+        self.request['term-id'] = '1'
+        self.request['vocabulary'] = 'testvocab'
+        self.assertTrue(self.tile.search_results().total_results == 1)
+        result_obj = self.tile.search_results().results.next().getObject()
         self.assertEqual(result_obj, self.doc1)
 
     def test_second_level_search_results(self):
         login(self.portal, TEST_USER_NAME)
-        self.view.term_id = '1.1'
-        self.assertTrue(self.view.search_results.total_results == 1)
-        result_obj = self.view.search_results.results.next().getObject()
+        self.request['term-id'] = '1.1'
+        self.request['vocabulary'] = 'testvocab'
+        self.assertTrue(self.tile.search_results().total_results == 1)
+        result_obj = self.tile.search_results().results.next().getObject()
         self.assertEqual(result_obj, self.doc1_1)

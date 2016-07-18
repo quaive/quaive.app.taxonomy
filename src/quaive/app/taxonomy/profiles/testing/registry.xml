@@ -8,6 +8,7 @@
     </field>
     <value>
       <element>friendly_type_name</element>
+      <element>portal_type</element>
       <element>testvocab</element>
     </value>
   </record>
@@ -20,6 +21,7 @@
     </field>
     <value>
       <element>friendly_type_name</element>
+      <element>portal_type</element>
       <element>testvocab</element>
     </value>
   </record>
