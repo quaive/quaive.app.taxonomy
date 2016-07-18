@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.0a2 (unreleased)
+1.0a2 (2016-07-18)
 ------------------
 
 - Improved testing, better handling of values
