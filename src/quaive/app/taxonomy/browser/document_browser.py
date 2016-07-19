@@ -35,14 +35,19 @@ class DocumentBrowserView(BrowserView):
             if term_id in self.vocabulary:
                 return term_id
 
-    @property
-    def terms(self):
+    def terms(self, vocabulary=None, path=None):
         if not self.term_id:
             return self.vocabulary
         else:
-            term = self.vocabulary.getTerm(self.term_id)
+            if vocabulary is None:
+                vocabulary = self.vocabulary
+            if path == []:
+                return vocabulary
+            elif path is None:
+                path = self.vocabulary.getTermPath(self.term_id)
             try:
-                return self.vocabulary[term]
+                term = self.vocabulary.getTerm(path[0])
+                return self.terms(vocabulary=vocabulary[term], path=path[1:])
             except KeyError:
                 return []
 
