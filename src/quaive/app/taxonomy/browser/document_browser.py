@@ -44,7 +44,7 @@ class DocumentBrowserView(BrowserView):
             try:
                 return self.vocabulary[term]
             except KeyError:
-                []
+                return []
 
     @property
     def breadcrumb(self):
