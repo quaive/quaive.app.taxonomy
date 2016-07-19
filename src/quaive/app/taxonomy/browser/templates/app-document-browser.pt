@@ -30,7 +30,7 @@
               </section>
 
               <div id="person-documents">
-                <form action="${context/absolute_url}/@@grouped_taxonomy_search.tile?vocabulary=${view/vocabulary_name}&term-id=${term_id}"
+                <form action="${context/absolute_url}/@@grouped_taxonomy_search.tile"
                       class="pat-inject pat-autosubmit canvas-toolbar"
                       data-pat-inject="source: #search-result; target: #search-result;"
                       style="float:left;"
@@ -48,6 +48,10 @@
                          value="${term_id}"
                          />
                   <input type="hidden"
+                         name="term-id"
+                         value="${term_id}"
+                         />
+                  <input type="hidden"
                          name="vocabulary"
                          value="${view/vocabulary_name}"
                          />
@@ -62,6 +66,10 @@
                          />
                   <input type="hidden"
                          name="${view/vocabulary_name}"
+                         value="${term_id}"
+                         />
+                  <input type="hidden"
+                         name="term-id"
                          value="${term_id}"
                          />
                   <input type="hidden"
