@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.0a3 (unreleased)
+1.0a3 (2016-07-19)
 ------------------
 
 - tile fixes
