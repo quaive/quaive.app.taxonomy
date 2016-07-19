@@ -5,7 +5,7 @@ Changelog
 1.0a3 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- tile fixes
 
 
 1.0a2 (2016-07-18)
