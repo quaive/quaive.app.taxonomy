@@ -30,4 +30,4 @@ report.html
 !.gitignore
 !.gitkeep
 !.travis.yml
-!src/quaive
+.DS_Store
