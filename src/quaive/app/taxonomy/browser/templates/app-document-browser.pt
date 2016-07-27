@@ -93,17 +93,20 @@
                   <a tal:condition="breadcrumb" href="${breadcrumb/url}" class="button icon-left-open pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions">${breadcrumb/title}</a>
                 </tal:breadcrumb>
 
-                <!-- <div class="quick-functions"> -->
-                <!--   <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a> -->
-                <!-- </div> -->
+                <div class="quick-functions">
+                  <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a>
+                </div>
               </div>
 
-              <!-- <form class="search-box pat-inject pat-autosubmit" action="/feedback/contacts-search-results-cor.html#document-selector-items"> -->
-              <!--   <label> -->
-              <!--     <input name="" type="search" placeholder="Search" /> -->
-              <!--     <button type="submit">Search</button> -->
-              <!--   </label> -->
-              <!-- </form> -->
+              <form class="search-box pat-inject pat-autosubmit" action="${context/absolute_url}/@@app-document-browser#document-selector-items">
+                <label>
+                  <input name="sidebar-search" type="search" placeholder="Search" value="${request/sidebar-search|nothing}" />
+                  <button type="submit">Search</button>
+                </label>
+                <input type="hidden" name="${view/vocabulary_name}" value="${term_id}"/>
+                <input type="hidden" name="term-id" value="${term_id}"/>
+                <input type="hidden" name="vocabulary" value="${view/vocabulary_name}"/>
+              </form>
 
               <form class="search-result taxonomy  pat-inject" data-pat-inject="target: body::after" action="/feedback/batch-rename.html#content" id="document-selector-items">
                 <fieldset class="checklist pat-checklist taxonomy ">
@@ -126,6 +129,41 @@
                       <dfn class="byline">${term/title}</dfn>
                     </a>
                   </label>
+
+                  <tal:items repeat="item view/items">
+                    <label class="item document type-event has-description"
+                           tal:attributes="class item/cls">
+                      <input name="items:list" type="checkbox" tal:define="uid python: item.get('UID', '')" tal:condition="uid" value="${uid}"/>
+                      <a href="/event-traces-through-time#document-body"
+                         class="pat-inject follow"
+                         data-pat-inject="target: #document-body"
+                         data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal"
+                         tal:attributes="href string:${item/url};
+                                         class python:item.get('dps', None) and (attrs['class'] + ' pat-switch') or attrs['class'];
+                                         data-pat-inject item/dpi | nothing;
+                                         data-pat-switch item/dps | nothing">
+                        <strong class="title" tal:content="item/title">Traces through Time data workshop</strong>
+
+                        <dfn class="byline" tal:content="item/description" tal:condition="item/description">An interactive workshop to test new and innovative tools to trace people through time.</dfn>
+                      </a>
+                      <div class="additional-meta-data" tal:condition="python: item.get('structural_type', 'group') != 'group'">
+                        <a href="/guido-stevens/" class="author meta-column" title="Author of this document" i18n:attributes="title" tal:define="creator item/creator | nothing" tal:condition="item/creator | nothing" tal:content="python:creator.getProperty('fullname') or creator" tal:attributes="href string:${here/portal_url}/author/${creator/getId}">
+                          Creator
+                        </a>
+                        <a class="author meta-column" tal:condition="not:item/creator" i18n:translate="">User not found</a>
+                        <time class="modification-date meta-column" tal:condition="item/modified | nothing" title="Date and time of the latest modification" i18n:attributes="title" tal:content="python:item['modified'].strftime('%d %B %Y, %H:%M')">
+                          {{ doc.date }}
+                        </time>
+                        <nav class="tag-cloud tags meta-column" tal:condition="item/subject | nothing">
+                          <a class="tag pat-inject"
+                             tal:repeat="subject item/subject"
+                             href="${context/absolute_url}/@@sidebar.default?grouping=label&amp;groupname=${subject}#workspace-documents"
+                             >${subject}</a>
+                        </nav>
+                      </div>
+
+                    </label>
+                  </tal:items>
 
                 </fieldset>
                 <!--

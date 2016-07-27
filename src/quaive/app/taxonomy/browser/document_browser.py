@@ -1,5 +1,4 @@
 # coding=utf-8
-from Products.Five.browser import BrowserView
 from plone import api
 from plone.app.blocks.interfaces import IBlocksTransformEnabled
 from plone.memoize.view import memoize
@@ -10,13 +9,14 @@ from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
 from zope.interface import implements
 from zope.schema.interfaces import IVocabularyFactory
+from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 
 import logging
 
 log = logging.getLogger(__name__)
 
 
-class DocumentBrowserView(BrowserView):
+class DocumentBrowserView(Sidebar):
     implements(IBlocksTransformEnabled)
 
     def __call__(self):
@@ -50,6 +50,69 @@ class DocumentBrowserView(BrowserView):
                 return self.terms(vocabulary=vocabulary[term], path=path[1:])
             except KeyError:
                 return []
+
+    def items(self):
+        """
+        This is called in the template and returns a list of dicts of items in
+        the current context.
+        It returns the items based on the selected grouping (and later may
+        take sorting, archiving etc into account)
+        """
+        if self.vocabulary_name and self.term_id:
+            query = {self.vocabulary_name: self.term_id}
+        else:
+            return []
+
+        catalog = api.portal.get_tool("portal_catalog")
+        sidebar_search = self.request.get('sidebar-search', None)
+        if sidebar_search:
+            query['SearchableText'] = '%s*' % sidebar_search
+        results = self._extract_attrs(catalog.searchResults(query))
+
+        #
+        # 2. Prepare the results for display in the sidebar
+        #
+
+        # Each item must be a dict with at least the following attributes:
+        # title, description, id, structural_type, content_type, dpi, url
+        # where:
+        #   * title, description and id are obvious
+        #   * structural_type states if clicking the entry will open it in the
+        #     sidebar or in the content area
+        #   * content_type is a name for the type usable in css classes.
+        #     see utils.TYPE_MAP for a map of plone types to design classes
+        #   * dpi is the config that must go into the data-pat-inject attribute
+        #     for proper injection
+        #   * url is the url that should be called with all params and anchors
+
+        items = []
+        for item in results:
+            # Do checks to set the right classes for icons and candy
+
+            # Does the item have a description?
+            # If so, signal that with a class.
+            cls_desc = (
+                'has-description' if item.get('description')
+                else 'has-no-description'
+            )
+
+            ctype = self.item2ctype(item)
+
+            cls = 'item %s %s %s' % (
+                item.get('structural_type', 'group'), ctype, cls_desc)
+
+            item['cls'] = cls
+            item['mime-type'] = ''
+
+            item['dpi'] = (
+                "source: #document-body; "
+                "target: #document-body; "
+                "history: record;"
+                "url: %s" % item['url']
+            )
+            items.append(item)
+
+        return items
 
     @property
     def breadcrumb(self):
