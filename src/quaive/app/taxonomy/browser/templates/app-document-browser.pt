@@ -56,7 +56,7 @@
                          value="${view/vocabulary_name}"
                          />
                 </form>
-                <form action="${context/absolute_url}/@@search#search-result"
+                <form action="${here/portal_url}/@@search#search-result"
                       class="pat-inject pat-autosubmit canvas-toolbar"
                       data-pat-inject="source: #search-result; target: #search-result;">
                   <input type="search"
