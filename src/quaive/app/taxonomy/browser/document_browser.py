@@ -116,11 +116,7 @@ class DocumentBrowserView(Sidebar):
 
     @property
     def breadcrumb(self):
-        app_url = (
-            self.context.absolute_url() +
-            '/@@app-document-browser?vocabulary=' +
-            self.vocabulary_name
-        )
+        app_url = self.context.absolute_url()
         if not self.term_id:
             return None
         else:
@@ -131,7 +127,7 @@ class DocumentBrowserView(Sidebar):
             else:
                 parent_term = term_path[-2]
                 return {
-                    'url': app_url + '&term-id=' + parent_term,
+                    'url': app_url + '?term-id=' + parent_term,
                     'title': parent_term,
                 }
 

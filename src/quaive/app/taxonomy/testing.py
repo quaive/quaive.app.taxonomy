@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
+from plone import api
 from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
 from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
+from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
 from plone.app.testing import PloneSandboxLayer
-from plone.app.testing import TEST_USER_ID
-from plone.app.testing import applyProfile
 from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
 from plone.testing import z2
 
 import quaive.app.taxonomy
@@ -20,10 +21,13 @@ class QuaiveAppTaxonomyLayer(PloneSandboxLayer):
         # Load any other ZCML that is required for your tests.
         # The z3c.autoinclude feature is disabled in the Plone fixture base
         # layer.
+        import ploneintranet.layout
+        self.loadZCML(package=ploneintranet.layout)
         self.loadZCML(package=quaive.app.taxonomy)
         self.loadZCML(package=quaive.app.taxonomy.tests)
 
     def setUpPloneSite(self, portal):
+        applyProfile(portal, 'ploneintranet.layout:default')
         applyProfile(portal, 'ploneintranet.search:default')
         applyProfile(portal, 'quaive.app.taxonomy:default')
         applyProfile(portal, 'quaive.app.taxonomy.tests:testing')

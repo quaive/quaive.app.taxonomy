@@ -9,7 +9,7 @@
   <body>
     <metal:content fill-slot="content">
       <div id="application-body"
-           class="application- application-document-browser"
+           class="sidebar-normal application- application-document-browser sidebar-left-open sidebar-right-closed"
            tal:define="term_id python:request.get('term-id');
                        current_term view/current_term">
         <div id="document-body">
@@ -51,10 +51,6 @@
                          name="term-id"
                          value="${term_id}"
                          />
-                  <input type="hidden"
-                         name="vocabulary"
-                         value="${view/vocabulary_name}"
-                         />
                 </form>
                 <form action="${here/portal_url}/@@search#search-result"
                       class="pat-inject pat-autosubmit canvas-toolbar"
@@ -71,10 +67,6 @@
                   <input type="hidden"
                          name="term-id"
                          value="${term_id}"
-                         />
-                  <input type="hidden"
-                         name="vocabulary"
-                         value="${view/vocabulary_name}"
                          />
                 </form>
 
@@ -98,14 +90,13 @@
                 </div>
               </div>
 
-              <form class="search-box pat-inject pat-autosubmit" action="${context/absolute_url}/@@app-document-browser#document-selector-items">
+              <form class="search-box pat-inject pat-autosubmit" action="${context/absolute_url}#document-selector-items">
                 <label>
                   <input name="sidebar-search" type="search" placeholder="Search" value="${request/sidebar-search|nothing}" />
                   <button type="submit">Search</button>
                 </label>
                 <input type="hidden" name="${view/vocabulary_name}" value="${term_id}"/>
                 <input type="hidden" name="term-id" value="${term_id}"/>
-                <input type="hidden" name="vocabulary" value="${view/vocabulary_name}"/>
               </form>
 
               <form class="search-result taxonomy  pat-inject" data-pat-inject="target: body::after" action="/feedback/batch-rename.html#content" id="document-selector-items">
@@ -115,7 +106,7 @@
                        tal:condition="current_term">
                     <h4 class="title">
                       <em class="highlight">${current_term/value}</em>
-                      <a href="${context/absolute_url}/@@app-document-browser?vocabulary=${view/vocabulary_name}&term-id=${current_term/value}#document-content" data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal" class="icon-info-circle iconified pat-inject pat-switch" data-pat-inject="source: #document-content; target: #document-content" i18n:translate="">Information</a>
+                      <a href="${context/absolute_url}?term-id=${current_term/value}#document-content" data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal" class="icon-info-circle iconified pat-inject pat-switch" data-pat-inject="source: #document-content; target: #document-content" i18n:translate="">Information</a>
                     </h4>
                     <p class="description" i18n:translate="">${current_term/title}</p>
                   </div>
@@ -123,7 +114,7 @@
                   <label class="item group register has-description"
                          tal:repeat="term view/terms">
                     <input name="" type="radio" />
-                    <a href="${context/absolute_url}/@@app-document-browser?vocabulary=${view/vocabulary_name}&term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                    <a href="${context/absolute_url}?term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
                       <strong class="title"><em class="highlight">${term/value}</em></strong>
                       <br/>
                       <dfn class="byline">${term/title}</dfn>
@@ -176,7 +167,7 @@
             </div>
             <ul class="sidebar-extras">
               <li class="item">
-                <a href="@@app-document-browser" class="icon-help-circle">Read the manual</a>
+                <a href="${context/absolute_url}" class="icon-help-circle">Read the manual</a>
               </li>
             </ul>
           </div>
