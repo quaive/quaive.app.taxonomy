@@ -20,7 +20,8 @@ class HiddenProfiles(object):
 def create_taxonomy_app(
         id='document-browser',
         title=u'Document browser',
-        app_parameters='{"vocabulary": "taxonomy"}'):
+        app_parameters='{"vocabulary": "taxonomy"}',
+        css_class='document-browser'):
     ''' Create an app for Taxonomy (wanted for Quaive)
     '''
     portal = api.portal.get()
@@ -33,6 +34,7 @@ def create_taxonomy_app(
             id=id,
             safe_id=False,
             app='@@app-document-browser',
+            css_class=css_class,
             app_parameters=app_parameters,
         )
     app = getattr(apps, id)
