@@ -2,6 +2,7 @@
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:plone="http://namespaces.plone.org/plone"
+    xmlns:zcml="http://namespaces.zope.org/zcml"
     i18n_domain="quaive.app.taxonomy">
 
   <include package="plone.tiles" file="meta.zcml" />
@@ -19,14 +20,16 @@
       directory="static"
       />
 
-  <browser:page
-    name="app-document-browser"
-    for="*"
-    class=".document_browser.DocumentBrowserView"
-    template="templates/app-document-browser.pt"
-    layer="..interfaces.IQuaiveAppTaxonomyLayer"
-    permission="zope2.View"
-    />
+  <configure zcml:condition="installed ploneintranet.layout">
+    <browser:page
+      name="app-document-browser"
+      for="ploneintranet.layout.app.IApp"
+      class=".document_browser.DocumentBrowserView"
+      template="templates/app-document-browser.pt"
+      layer="..interfaces.IQuaiveAppTaxonomyLayer"
+      permission="zope2.View"
+      />
+  </configure>
 
   <configure package="ploneintranet.layout.browser">
     <plone:tile

@@ -16,9 +16,9 @@ class TaxonomyViewsTestBase(TestCase):
     def setUp(self):
         self.portal = self.layer['portal']
         self.request = self.layer['request']
-
-        self.view = getMultiAdapter(
-            (self.portal, self.request), name='app-document-browser')
+        self.app = getattr(self.portal.apps, 'document-browser')
+        self.view = api.content.get_view(
+            'app-document-browser', self.app, self.request)
         self.view.vocabulary_name = 'testvocab'
         factory = getUtility(IVocabularyFactory, self.view.vocabulary_name)
         self.view.vocabulary = factory(self.portal)
@@ -31,12 +31,12 @@ class TaxonomyViewsTestBase(TestCase):
 class TestDocumentBrowserView(TaxonomyViewsTestBase):
 
     def test_default_terms(self):
-        self.assertEqual(self.view.terms, self.view.vocabulary)
+        self.assertEqual(self.view.terms(), self.view.vocabulary)
 
     def test_sub_terms(self):
         self.request['term-id'] = '1'
         self.assertEqual(
-            self.view.terms, self.view.vocabulary[self.view.current_term])
+            self.view.terms(), self.view.vocabulary[self.view.current_term])
 
     def test_default_breadcrumb(self):
         self.assertEqual(self.view.breadcrumb, None)
@@ -46,8 +46,7 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
         self.assertEqual(
             self.view.breadcrumb, {
                 'url': (
-                    'http://nohost/plone/@@app-document-browser'
-                    '?vocabulary=testvocab'
+                    'http://nohost/plone/apps/document-browser'
                 ),
                 'title': u'Document browser'
             }
@@ -58,8 +57,7 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
         self.assertEqual(
             self.view.breadcrumb, {
                 'url': (
-                    'http://nohost/plone/@@app-document-browser'
-                    '?vocabulary=testvocab&term-id=1'
+                    'http://nohost/plone/apps/document-browser?term-id=1'
                 ),
                 'title': '1'
             }
