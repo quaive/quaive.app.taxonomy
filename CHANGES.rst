@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.0a5 (unreleased)
+1.0a5 (2016-09-01)
 ------------------
 
 - Nothing changed yet.
