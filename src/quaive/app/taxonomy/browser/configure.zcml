@@ -29,11 +29,6 @@
       layer="..interfaces.IQuaiveAppTaxonomyLayer"
       permission="zope2.View"
       />
-
-    <class class="ploneintranet.layout.browser.apps.AppView">
-      <implements interface="plone.app.blocks.interfaces.IBlocksTransformEnabled" />
-    </class>
-
   </configure>
 
   <configure package="ploneintranet.layout.browser">
