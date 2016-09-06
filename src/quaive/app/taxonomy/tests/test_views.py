@@ -94,6 +94,12 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
         self.assertEqual(len(self.view.items()), 1)
         self.assertEqual(self.view.items()[0]['id'], 'one_dot_one')
 
+    def test_sidebar_search_term_query(self):
+        self.request['term-id'] = '1'
+        self.request.form['sidebar-search'] = u'1.1'
+        self.assertEqual(len(self.view.items()), 1)
+        self.assertEqual(self.view.items()[0]['id'], 'one_dot_one')
+
 
 class TestTaxonomySearchTile(TaxonomyViewsTestBase):
 

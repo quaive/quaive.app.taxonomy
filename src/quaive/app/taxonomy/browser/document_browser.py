@@ -96,10 +96,13 @@ class DocumentBrowserView(Sidebar):
         if self.vocabulary_name:
             query = {}
             if self.search_query:
-                query['SearchableText'] = u'{}*'.format(self.search_query)
                 term_tokens = list(self.flattened_tokens())
-                if self.term_id:
-                    term_tokens.append(self.term_id)
+                if self.search_query in term_tokens:
+                    term_tokens = self.search_query
+                else:
+                    query['SearchableText'] = u'{}*'.format(self.search_query)
+                    if self.term_id:
+                        term_tokens.append(self.term_id)
                 query[self.vocabulary_name] = term_tokens
             else:
                 query[self.vocabulary_name] = self.term_id
