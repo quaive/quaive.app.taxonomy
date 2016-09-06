@@ -21,4 +21,16 @@
       </term>
     </term>
   </term>
+  <term>
+    <termIdentifier>2</termIdentifier>
+    <caption>
+      <langstring language="en">Two</langstring>
+    </caption>
+    <term>
+      <termIdentifier>2.1</termIdentifier>
+      <caption>
+        <langstring language="en">Two dot one</langstring>
+      </caption>
+    </term>
+  </term>
 </vdex>

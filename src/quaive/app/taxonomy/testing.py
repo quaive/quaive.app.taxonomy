@@ -2,12 +2,12 @@
 from plone import api
 from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
 from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
-from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
 from plone.app.testing import PloneSandboxLayer
-from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.app.testing import applyProfile
+from plone.app.testing import setRoles
 from plone.testing import z2
 
 import quaive.app.taxonomy
@@ -29,6 +29,9 @@ class QuaiveAppTaxonomyLayer(PloneSandboxLayer):
     def setUpPloneSite(self, portal):
         applyProfile(portal, 'ploneintranet.layout:default')
         applyProfile(portal, 'ploneintranet.search:default')
+        ps = api.portal.get_tool('portal_setup')
+        ps.runImportStepFromProfile(
+            'profile-ploneintranet.workspace:default', 'catalog')
         applyProfile(portal, 'quaive.app.taxonomy:default')
         applyProfile(portal, 'quaive.app.taxonomy.tests:testing')
         setRoles(portal, TEST_USER_ID, ['Manager'])

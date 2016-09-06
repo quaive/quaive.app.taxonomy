@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 from plone import api
 from plone.app.testing import TEST_USER_NAME
+from plone.app.testing import login
 from quaive.app.taxonomy.testing import QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 from unittest2 import TestCase
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.schema.interfaces import IVocabularyFactory
-from plone.app.testing import login
 
 
 class TaxonomyViewsTestBase(TestCase):
@@ -23,9 +23,19 @@ class TaxonomyViewsTestBase(TestCase):
         factory = getUtility(IVocabularyFactory, self.view.vocabulary_name)
         self.view.vocabulary = factory(self.portal)
         self.doc1 = api.content.create(
-            self.portal, 'Document', id='one', testvocab='1')
+            self.portal,
+            'Document',
+            id='one',
+            testvocab='1',
+            title='Unique1',
+        )
         self.doc1_1 = api.content.create(
-            self.portal, 'Document', id='one_dot_one', testvocab='1.1')
+            self.portal,
+            'Document',
+            id='one_dot_one',
+            testvocab='1.1',
+            title='Unique1dot1',
+        )
 
 
 class TestDocumentBrowserView(TaxonomyViewsTestBase):
@@ -62,6 +72,27 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
                 'title': '1'
             }
         )
+
+    def test_sidebar_search_no_terms(self):
+        self.request['term-id'] = '1'
+        self.request['sidebar-search'] = u'Quaive®'
+        self.assertEqual(self.view.terms(), [])
+
+    def test_flattened_term_tokens(self):
+        self.assertEquals(
+            list(self.view.flattened_tokens()),
+            ['1.1.1', '1.1', '1', '2.1', '2']
+        )
+        self.request['term-id'] = '1'
+        self.assertEquals(list(self.view.flattened_tokens()), ['1.1.1', '1.1'])
+        self.request['term-id'] = '1.1'
+        self.assertEquals(list(self.view.flattened_tokens()), ['1.1.1'])
+
+    def test_sidebar_search_text_query(self):
+        self.request['term-id'] = '1'
+        self.request.form['sidebar-search'] = u'Unique1dot1'
+        self.assertEqual(len(self.view.items()), 1)
+        self.assertEqual(self.view.items()[0]['id'], 'one_dot_one')
 
 
 class TestTaxonomySearchTile(TaxonomyViewsTestBase):

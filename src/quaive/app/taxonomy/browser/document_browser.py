@@ -29,6 +29,10 @@ class DocumentBrowserView(Sidebar):
         return self.index()
 
     @property
+    def search_query(self):
+        return self.request.get('sidebar-search', None)
+
+    @property
     def term_id(self):
         term_id = self.request.get('term-id')
         if term_id:
@@ -36,6 +40,10 @@ class DocumentBrowserView(Sidebar):
                 return term_id
 
     def terms(self, vocabulary=None, path=None):
+        # Don't return vocab terms when searching
+        # quaive/ploneintranet.prototype#272
+        if self.search_query:
+            return []
         if not self.term_id:
             return self.vocabulary
         else:
@@ -51,6 +59,33 @@ class DocumentBrowserView(Sidebar):
             except KeyError:
                 return []
 
+    def vdex_tree(self):
+        """ Return the vocabulary data structure, which includes all sub terms,
+        for the current term:
+
+        [(
+           <VdexTerm '1.1' at 0x7f709c874ed>,
+           OrderedDict([(<VdexTerm '1.1.1' at 0x7f709c92ba5>, OrderedDict())])
+        )]
+        """
+        vocab = self.vocabulary
+        for node in self.vocabulary.getTermPath(self.term_id):
+            vocab = vocab[self.vocabulary.getTerm(node)]
+        return vocab.items()
+
+    def flattened_tokens(self, vdex_tree=None):
+        """ Return the tokens for all sub_terms so that we can query for
+        content tagged with any sub term.
+        """
+        if not vdex_tree:
+            vdex_tree = self.vdex_tree()
+        for term, sub_terms in vdex_tree:
+            if sub_terms:
+                sub_vdex_tree = sub_terms.items()
+                for token in self.flattened_tokens(vdex_tree=sub_vdex_tree):
+                    yield token
+            yield term.token
+
     def items(self):
         """
         This is called in the template and returns a list of dicts of items in
@@ -58,15 +93,20 @@ class DocumentBrowserView(Sidebar):
         It returns the items based on the selected grouping (and later may
         take sorting, archiving etc into account)
         """
-        if self.vocabulary_name and self.term_id:
-            query = {self.vocabulary_name: self.term_id}
+        if self.vocabulary_name:
+            query = {}
+            if self.search_query:
+                query['SearchableText'] = u'{}*'.format(self.search_query)
+                term_tokens = list(self.flattened_tokens())
+                if self.term_id:
+                    term_tokens.append(self.term_id)
+                query[self.vocabulary_name] = term_tokens
+            else:
+                query[self.vocabulary_name] = self.term_id
         else:
             return []
 
         catalog = api.portal.get_tool("portal_catalog")
-        sidebar_search = self.request.get('sidebar-search', None)
-        if sidebar_search:
-            query['SearchableText'] = '%s*' % sidebar_search
         results = self._extract_attrs(catalog.searchResults(query))
 
         #
