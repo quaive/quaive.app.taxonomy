@@ -1,15 +1,16 @@
 # coding=utf-8
+from Products.CMFPlone.utils import safe_unicode
 from plone import api
 from plone.app.blocks.interfaces import IBlocksTransformEnabled
 from plone.memoize.view import memoize
 from ploneintranet.layout.browser.grouped_search import GroupedSearchTile
 from ploneintranet.search.interfaces import ISiteSearch
+from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 from quaive.app.taxonomy import _
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
 from zope.interface import implements
 from zope.schema.interfaces import IVocabularyFactory
-from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 
 import logging
 
@@ -85,8 +86,8 @@ class DocumentBrowserView(Sidebar):
             if sub_terms:
                 sub_vdex_tree = sub_terms.items()
                 for token in self.flattened_tokens(vdex_tree=sub_vdex_tree):
-                    yield token
-            yield term.token
+                    yield safe_unicode(token)
+            yield safe_unicode(term.token)
 
     def items(self):
         """
