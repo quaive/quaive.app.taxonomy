@@ -21,6 +21,8 @@ class DocumentBrowserView(Sidebar):
 
     def __call__(self):
         self.vocabulary_name = self.request.get('vocabulary', 'taxonomy')
+        self.vocabulary_index = self.request.get(
+            'vocabulary_index', self.vocabulary_name)
         try:
             factory = getUtility(IVocabularyFactory, self.vocabulary_name)
             self.vocabulary = factory(self.context)
@@ -93,23 +95,31 @@ class DocumentBrowserView(Sidebar):
         It returns the items based on the selected grouping (and later may
         take sorting, archiving etc into account)
         """
+        query = {}
         if self.vocabulary_name:
-            query = {}
             if self.search_query:
                 term_tokens = list(self.flattened_tokens())
                 if self.search_query in term_tokens:
                     term_tokens = self.search_query
                 else:
-                    query['SearchableText'] = u'{}*'.format(self.search_query)
+                    query['SearchableText'] = u'{}*'.format(
+                        self.search_query)
                     if self.term_id:
                         term_tokens.append(self.term_id)
-                query[self.vocabulary_name] = term_tokens
+                query[self.vocabulary_index] = term_tokens
             else:
-                query[self.vocabulary_name] = self.term_id
-        else:
+                query[self.vocabulary_index] = self.term_id
+        if not query:
             return []
 
+        # FIXME: use solr
         catalog = api.portal.get_tool("portal_catalog")
+        if self.vocabulary_index not in catalog.indexes():
+            log.error(
+                'The catalog index for {} is missing' .format(
+                    self.vocabulary_index)
+            )
+            return []
         results = self._extract_attrs(catalog.searchResults(query))
 
         #
