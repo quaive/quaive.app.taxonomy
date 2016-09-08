@@ -2,39 +2,26 @@ Changelog
 =========
 
 
-1.0a7 (unreleased)
+1.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
-
-
-1.0a6 (2016-09-06)
-------------------
-
-- Nothing changed yet.
-
-
-1.0a5 (2016-09-01)
-------------------
-
-- Nothing changed yet.
-
-
-1.0a4 (2016-07-30)
-------------------
-
-- Nothing changed yet.
-
-
-1.0a3 (2016-07-19)
-------------------
-
-- tile fixes
-
-
-1.0a2 (2016-07-18)
-------------------
-
+- Sort grouped results by title
+- Add search grouping by workspace and author
+- sidebar-search: use solr instead of the catalog
+  The normal Sidebar view uses the catalog, presumably to avoid the delay
+  caused by asynchronous indexing with solr.
+- sidebar-search: handle unicode vocab terms
+- Add the option to configure a separate vocab index
+  This allows the search index to have a different id from the
+  vocabulary. It's configured on the app_parameters e.g.
+  {'vocabulary_index': 'someidx'}
+- Also search by vocab terms
+- Implement sidebar search
+  Design: quaive/ploneintranet.prototype#272
+- Updated to app objects
+  Also, the vocabulary does not need to be passed as a GET parameter any
+  more, since it is now defined in the app_parameters.
+- Include documents in the sidebar, implement search
 - Improved testing, better handling of values
 
 
