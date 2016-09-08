@@ -1,5 +1,7 @@
 # coding=utf-8
 from Products.CMFPlone.utils import safe_unicode
+from collections import defaultdict
+from json import loads
 from plone import api
 from plone.app.blocks.interfaces import IBlocksTransformEnabled
 from plone.memoize.view import memoize
@@ -197,13 +199,16 @@ class TaxonomySearchTile(GroupedSearchTile):
 
     @memoize
     def search_results(self):
-        vocabulary_name = self.request.get('vocabulary', 'taxonomy')
+        app_parameters = loads(self.context.app_parameters)
+        self.vocabulary_name = app_parameters.get('vocabulary')
+        self.vocabulary_index = app_parameters.get(
+            'vocabulary_index', self.vocabulary_name)
         term_id = self.request.get('term-id')
         search_util = getUtility(ISiteSearch)
-        if vocabulary_name not in search_util.facet_fields:
+        if self.vocabulary_index not in search_util.facet_fields:
             log.error(
                 'There is no search facet for the vocabulary named: {}'
-                .format(vocabulary_name)
+                .format(self.vocabulary_name)
             )
             return []
         else:
@@ -214,7 +219,85 @@ class TaxonomySearchTile(GroupedSearchTile):
             return search_util.query(
                 filters={
                     'portal_type': types,
-                    vocabulary_name: term_id,
+                    self.vocabulary_index: safe_unicode(term_id),
                 },
                 step=9999,
             )
+
+    @memoize
+    def results_sorted_groups(self):
+        ''' Return the groups
+        '''
+        groups = super(TaxonomySearchTile, self).results_sorted_groups()
+        if groups:
+            return groups
+        else:
+            group_by = self.request.get('group-by', 'first-letter')
+            if group_by == 'workspace':
+                return sorted(self.results_by_workspace().keys())
+            elif group_by == 'author':
+                return sorted(self.results_by_author().keys())
+
+    @memoize
+    def results_grouped(self):
+        ''' Dispatch to the relevant method to group the results
+        '''
+        results = super(TaxonomySearchTile, self).results_grouped()
+        if results:
+            return results
+        else:
+            group_by = self.request.get('group-by', 'first-letter')
+            if group_by == 'workspace':
+                return self.results_by_workspace()
+            elif group_by == 'author':
+                return self.results_by_author()
+
+    @memoize
+    def results_by_workspace(self):
+        ''' Return the list of results grouped by workspace
+        '''
+        by_path = defaultdict(list)
+        by_title = defaultdict(list)
+        for result in self.search_results():
+            path = result.path.split('/')
+            if path[2] == 'workspaces' and len(path) > 2:
+                workspace_path = '/'.join(path[:4])
+                by_path[workspace_path].append(result)
+
+        search_utility = getUtility(ISiteSearch)
+        workspaces = search_utility.query(
+            filters={
+                'portal_type': [
+                    'ploneintranet.workspace.workspacefolder',
+                    'ploneintranet.workspace.case',
+                ],
+                'path': by_path.keys(),
+            },
+            step=9999,
+        )
+        for workspace in workspaces:
+            by_title[workspace.title.encode('utf-8')] = by_path[workspace.path]
+        return by_title
+
+    @memoize
+    def results_by_author(self):
+        ''' Return the list of results grouped by author
+        '''
+        by_user_profile_paths = defaultdict(list)
+        by_user_name = defaultdict(list)
+        for result in self.search_results():
+            user_id = result.get('Creator', _(u'Unknown'))
+            user_profile_path = '/ikath/profiles/' + user_id
+            by_user_profile_paths[user_profile_path].append(result)
+        search_utility = getUtility(ISiteSearch)
+        user_profiles = search_utility.query(
+            filters={
+                'portal_type': 'ploneintranet.userprofile.userprofile',
+                'path': by_user_profile_paths.keys(),
+            },
+            step=9999,
+        )
+        for user_profile in user_profiles:
+            by_user_name[user_profile.title] = by_user_profile_paths[
+                user_profile.path]
+        return by_user_name
