@@ -2,8 +2,8 @@ Changelog
 =========
 
 
-1.1 (unreleased)
-------------------
+1.1 (2016-09-08)
+----------------
 
 - Sort grouped results by title
 - Add search grouping by workspace and author
