@@ -86,7 +86,7 @@
                 </tal:breadcrumb>
 
                 <div class="quick-functions">
-                  <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a>
+                  <a class="toggle-sidebar-size pat-toggle" data-pat-toggle="selector: #application-body; value: sidebar-normal sidebar-large" title="expand/reduce sidebar">Expand sidebar</a>
                 </div>
               </div>
 
