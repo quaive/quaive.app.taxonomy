@@ -277,6 +277,8 @@ class TaxonomySearchTile(GroupedSearchTile):
         )
         for workspace in workspaces:
             by_title[workspace.title.encode('utf-8')] = by_path[workspace.path]
+        for key in by_title.keys():
+            by_title[key] = sorted(by_title[key], key=lambda x: x.title)
         return by_title
 
     @memoize
@@ -300,4 +302,7 @@ class TaxonomySearchTile(GroupedSearchTile):
         for user_profile in user_profiles:
             by_user_name[user_profile.title] = by_user_profile_paths[
                 user_profile.path]
+        for key in by_user_name.keys():
+            by_user_name[key] = sorted(
+                by_user_name[key], key=lambda x: x.title)
         return by_user_name
