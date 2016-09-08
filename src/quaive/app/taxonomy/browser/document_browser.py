@@ -20,10 +20,13 @@ log = logging.getLogger(__name__)
 class DocumentBrowserView(Sidebar):
     implements(IBlocksTransformEnabled)
 
-    def __call__(self):
-        self.vocabulary_name = self.request.get('vocabulary', 'taxonomy')
-        self.vocabulary_index = self.request.get(
+    def __init__(self, context, request):
+        super(DocumentBrowserView, self).__init__(context, request)
+        self.vocabulary_name = request.get('vocabulary', 'taxonomy')
+        self.vocabulary_index = request.get(
             'vocabulary_index', self.vocabulary_name)
+
+    def __call__(self):
         try:
             factory = getUtility(IVocabularyFactory, self.vocabulary_name)
             self.vocabulary = factory(self.context)
@@ -90,79 +93,72 @@ class DocumentBrowserView(Sidebar):
             yield safe_unicode(term.token)
 
     def items(self):
+        """ Return a list of dicts for each item which matches the currently
+        selected vocabulary term.
+        If there is a search query, then return items for that query with the
+        currently selected vocabulary term or any sub-terms.
+        If the search query is a vocabulary term, then return results which
+        are tagged with that term (only).
         """
-        This is called in the template and returns a list of dicts of items in
-        the current context.
-        It returns the items based on the selected grouping (and later may
-        take sorting, archiving etc into account)
-        """
-        query = {}
+        search_util = getUtility(ISiteSearch)
+        if self.vocabulary_index not in search_util.facet_fields:
+            log.error(
+                'There is no search facet for the vocabulary index named: {}'
+                .format(self.vocabulary_index)
+            )
+            return []
+
+        filters = {}
+        searchable_text = ''
         if self.vocabulary_name:
             if self.search_query:
                 term_tokens = list(self.flattened_tokens())
                 if self.search_query in term_tokens:
                     term_tokens = self.search_query
                 else:
-                    query['SearchableText'] = u'{}*'.format(
-                        self.search_query)
+                    searchable_text = u'{}*'.format(self.search_query)
                     if self.term_id:
                         term_tokens.append(self.term_id)
-                query[self.vocabulary_index] = term_tokens
+                filters[self.vocabulary_index] = term_tokens
             else:
-                query[self.vocabulary_index] = self.term_id
-        if not query:
+                filters[self.vocabulary_index] = self.term_id
+        if not (filters or searchable_text):
             return []
 
-        # FIXME: use solr
-        catalog = api.portal.get_tool("portal_catalog")
-        if self.vocabulary_index not in catalog.indexes():
-            log.error(
-                'The catalog index for {} is missing' .format(
-                    self.vocabulary_index)
-            )
-            return []
-        results = self._extract_attrs(catalog.searchResults(query))
+        results = search_util.query(
+            searchable_text, filters=filters, step=9999)
 
         #
         # 2. Prepare the results for display in the sidebar
         #
 
-        # Each item must be a dict with at least the following attributes:
-        # title, description, id, structural_type, content_type, dpi, url
-        # where:
-        #   * title, description and id are obvious
-        #   * structural_type states if clicking the entry will open it in the
-        #     sidebar or in the content area
-        #   * content_type is a name for the type usable in css classes.
-        #     see utils.TYPE_MAP for a map of plone types to design classes
-        #   * dpi is the config that must go into the data-pat-inject attribute
-        #     for proper injection
-        #   * url is the url that should be called with all params and anchors
-
+        portal = api.portal.get()
+        search_view = api.content.get_view('search', portal, self.request)
         items = []
-        for item in results:
+        for result in results:
             # Do checks to set the right classes for icons and candy
 
             # Does the item have a description?
             # If so, signal that with a class.
             cls_desc = (
-                'has-description' if item.get('description')
+                'has-description' if result.description
                 else 'has-no-description'
             )
+            ctype = search_view.get_facet_type_class(result.friendly_type_name)
+            cls = 'item %s %s' % (ctype, cls_desc)
 
-            ctype = self.item2ctype(item)
-
-            cls = 'item %s %s %s' % (
-                item.get('structural_type', 'group'), ctype, cls_desc)
-
+            item = {}
             item['cls'] = cls
             item['mime-type'] = ''
-
+            item['url'] = result.url
+            item['id'] = result.getId()
+            item['title'] = result.title
+            item['description'] = result.description
             item['dpi'] = (
                 "source: #document-body; "
                 "target: #document-body; "
-                "history: record;"
-                "url: %s" % item['url']
+                "history: record; "
+                "url: %s" % result.url
             )
             items.append(item)
 

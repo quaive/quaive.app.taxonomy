@@ -2,6 +2,7 @@
 from plone import api
 from plone.app.testing import TEST_USER_NAME
 from plone.app.testing import login
+from quaive.app.taxonomy.setuphandlers import create_taxonomy_app
 from quaive.app.taxonomy.testing import QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 from unittest2 import TestCase
 from zope.component import getMultiAdapter
@@ -16,10 +17,18 @@ class TaxonomyViewsTestBase(TestCase):
     def setUp(self):
         self.portal = self.layer['portal']
         self.request = self.layer['request']
-        self.app = getattr(self.portal.apps, 'document-browser')
+        create_taxonomy_app(
+            id='test-doc-browser',
+            app_parameters='{"vocabulary": "testvocab"}',
+        )
+        self.app = getattr(self.portal.apps, 'test-doc-browser')
         self.view = api.content.get_view(
             'app-document-browser', self.app, self.request)
+
+        # FIXME: why isn't the config working?
         self.view.vocabulary_name = 'testvocab'
+        self.view.vocabulary_index = 'testvocab'
+
         factory = getUtility(IVocabularyFactory, self.view.vocabulary_name)
         self.view.vocabulary = factory(self.portal)
         self.doc1 = api.content.create(
@@ -56,7 +65,7 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
         self.assertEqual(
             self.view.breadcrumb, {
                 'url': (
-                    'http://nohost/plone/apps/document-browser'
+                    'http://nohost/plone/apps/test-doc-browser'
                 ),
                 'title': u'Document browser'
             }
@@ -67,7 +76,7 @@ class TestDocumentBrowserView(TaxonomyViewsTestBase):
         self.assertEqual(
             self.view.breadcrumb, {
                 'url': (
-                    'http://nohost/plone/apps/document-browser?term-id=1'
+                    'http://nohost/plone/apps/test-doc-browser?term-id=1'
                 ),
                 'title': '1'
             }
