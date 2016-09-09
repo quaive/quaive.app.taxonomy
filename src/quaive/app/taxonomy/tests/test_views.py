@@ -115,7 +115,7 @@ class TestTaxonomySearchTile(TaxonomyViewsTestBase):
     def setUp(self):
         super(TestTaxonomySearchTile, self).setUp()
         self.tile = getMultiAdapter(
-            (self.portal, self.request), name='grouped_taxonomy_search.tile')
+            (self.app, self.request), name='grouped_taxonomy_search.tile')
 
     def test_top_level_search_results(self):
         login(self.portal, TEST_USER_NAME)
