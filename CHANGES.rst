@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.1.3 (unreleased)
+1.1.3 (2016-10-14)
 ------------------
 
 - Adapt to new App structure. All parameters come from the App now,
