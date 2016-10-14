@@ -5,8 +5,9 @@ Changelog
 1.1.3 (unreleased)
 ------------------
 
-- Nothing changed yet.
-
+- Adapt to new App structure. All parameters come from the App now,
+  not the request
+- Adapt to changed search / proto view in ploneintranet
 
 1.1.2 (2016-09-09)
 ------------------

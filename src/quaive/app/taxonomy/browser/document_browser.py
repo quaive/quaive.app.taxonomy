@@ -24,8 +24,9 @@ class DocumentBrowserView(Sidebar):
 
     def __init__(self, context, request):
         super(DocumentBrowserView, self).__init__(context, request)
-        self.vocabulary_name = request.get('vocabulary', 'taxonomy')
-        self.vocabulary_index = request.get(
+        app_parameters = loads(self.context.app_parameters)
+        self.vocabulary_name = app_parameters.get('vocabulary', 'taxonomy')
+        self.vocabulary_index = app_parameters.get(
             'vocabulary_index', self.vocabulary_name)
 
     def __call__(self):
@@ -135,7 +136,7 @@ class DocumentBrowserView(Sidebar):
         #
 
         portal = api.portal.get()
-        search_view = api.content.get_view('search', portal, self.request)
+        proto_view = api.content.get_view('proto', portal, self.request)
         items = []
         for result in results:
             # Do checks to set the right classes for icons and candy
@@ -146,7 +147,8 @@ class DocumentBrowserView(Sidebar):
                 'has-description' if result.description
                 else 'has-no-description'
             )
-            ctype = search_view.get_facet_type_class(result.friendly_type_name)
+            ctype = proto_view.friendly_type2type_class(
+                result.friendly_type_name)
             cls = 'item %s %s' % (ctype, cls_desc)
 
             item = {}
