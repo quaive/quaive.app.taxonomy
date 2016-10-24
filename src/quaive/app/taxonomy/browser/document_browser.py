@@ -280,7 +280,8 @@ class TaxonomySearchTile(GroupedSearchTile):
         for workspace in workspaces:
             by_title[workspace.title.encode('utf-8')] = by_path[workspace.path]
         for key in by_title.keys():
-            by_title[key] = sorted(by_title[key], key=lambda x: x.title)
+            by_title[key] = sorted(
+                by_title[key], key=lambda x: x.modified, reverse=True)
         return by_title
 
     @memoize
@@ -289,9 +290,10 @@ class TaxonomySearchTile(GroupedSearchTile):
         '''
         by_user_profile_paths = defaultdict(list)
         by_user_name = defaultdict(list)
+        portal_path = '/'.join(api.portal.get().getPhysicalPath())
         for result in self.search_results():
             user_id = result.get('Creator', _(u'Unknown'))
-            user_profile_path = '/ikath/profiles/' + user_id
+            user_profile_path = portal_path + '/profiles/' + user_id
             by_user_profile_paths[user_profile_path].append(result)
         search_utility = getUtility(ISiteSearch)
         user_profiles = search_utility.query(
@@ -306,5 +308,5 @@ class TaxonomySearchTile(GroupedSearchTile):
                 user_profile.path]
         for key in by_user_name.keys():
             by_user_name[key] = sorted(
-                by_user_name[key], key=lambda x: x.title)
+                by_user_name[key], key=lambda x: x.modified, reverse=True)
         return by_user_name
