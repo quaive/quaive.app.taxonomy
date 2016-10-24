@@ -27,9 +27,11 @@ class QuaiveAppTaxonomyLayer(PloneSandboxLayer):
         self.loadZCML(package=quaive.app.taxonomy.tests)
 
     def setUpPloneSite(self, portal):
+        ps = api.portal.get_tool('portal_setup')
+        ps.runImportStepFromProfile(
+            'profile-ploneintranet.suite:full', 'plone.app.registry')
         applyProfile(portal, 'ploneintranet.layout:default')
         applyProfile(portal, 'ploneintranet.search:default')
-        ps = api.portal.get_tool('portal_setup')
         ps.runImportStepFromProfile(
             'profile-ploneintranet.workspace:default', 'catalog')
         applyProfile(portal, 'quaive.app.taxonomy:default')
