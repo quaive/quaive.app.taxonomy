@@ -82,7 +82,7 @@
 
               <div class="button-bar functions buttons-1" id="document-selector-functions">
                 <tal:breadcrumb define="breadcrumb view/breadcrumb">
-                  <a tal:condition="breadcrumb" href="${breadcrumb/url}" class="button icon-left-open pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions">${breadcrumb/title}</a>
+                  <a tal:condition="breadcrumb" href="${breadcrumb/url}#document-selector" class="button icon-left-open pat-inject">${breadcrumb/title}</a>
                 </tal:breadcrumb>
 
                 <div class="quick-functions">
@@ -115,7 +115,7 @@
                          tal:condition="not:view/search_query"
                          tal:repeat="term view/terms">
                     <input name="" type="radio" />
-                    <a href="${context/absolute_url}?term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector-items; target: #document-selector-items &amp;&amp; source: #document-selector-functions; target: #document-selector-functions; history: record">
+                    <a href="${context/absolute_url}?term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector; target: #document-selector; history: record">
                       <strong class="title"><em class="highlight">${term/value}</em></strong>
                       <br/>
                       <dfn class="byline">${term/title}</dfn>
