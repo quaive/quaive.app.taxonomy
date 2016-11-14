@@ -100,8 +100,14 @@ class DocumentBrowserView(Sidebar):
         selected vocabulary term.
         If there is a search query, then return items for that query with the
         currently selected vocabulary term or any sub-terms.
-        If the search query is a vocabulary term, then return results which
-        are tagged with that term (only).
+
+        If the search query starts with a vocabulary term, then igore the
+        searchable text and filter the terms in the query to only include terms
+        which start with the query.
+
+        For example: if you have browsed to the term 09.10, and then search for
+        "09.10.0" then the results will be filtered to only include items with
+        terms that start with "09.10.0".
         """
         search_util = getUtility(ISiteSearch)
         if self.vocabulary_index not in search_util.facet_fields:
@@ -115,13 +121,19 @@ class DocumentBrowserView(Sidebar):
         searchable_text = ''
         if self.vocabulary_name:
             if self.search_query:
+                searchable_text = u'{}*'.format(self.search_query)
+
                 term_tokens = list(self.flattened_tokens())
-                if self.search_query in term_tokens:
-                    term_tokens = self.search_query
-                else:
-                    searchable_text = u'{}*'.format(self.search_query)
-                    if self.term_id:
-                        term_tokens.append(self.term_id)
+                if self.term_id:
+                    term_tokens.append(self.term_id)
+
+                for token in term_tokens:
+                    if token.startswith(self.search_query):
+                        term_tokens = [
+                            i for i in term_tokens
+                            if i.startswith(self.search_query)
+                        ]
+                        searchable_text = None
                 filters[self.vocabulary_index] = term_tokens
             else:
                 filters[self.vocabulary_index] = self.term_id
