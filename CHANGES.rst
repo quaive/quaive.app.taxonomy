@@ -5,7 +5,8 @@ Changelog
 1.1.5 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Fix sidebar search injection [deroiste]
+- Sidebar Search: search by partial taxonomy terms [deroiste]
 
 
 1.1.4 (2016-10-24)
