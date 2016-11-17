@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.1.5 (unreleased)
+1.1.5 (2016-11-17)
 ------------------
 
 - Fix sidebar search injection [deroiste]
