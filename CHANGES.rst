@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.1.6 (unreleased)
+1.1.6 (2016-11-21)
 ------------------
 
 - Nothing changed yet.
