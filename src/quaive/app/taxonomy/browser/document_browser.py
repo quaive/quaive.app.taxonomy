@@ -8,7 +8,7 @@ from plone.memoize.view import memoize
 from ploneintranet.layout.browser.grouped_search import GroupedSearchTile
 from ploneintranet.search.interfaces import ISiteSearch
 from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
-from quaive.app.taxonomy import _
+from ploneintranet.core import ploneintranetCoreMessageFactory as _
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
 from zope.interface import implements
@@ -206,7 +206,10 @@ class DocumentBrowserView(Sidebar):
     def search_placeholder(self):
         term = self.current_term
         if term:
-            return u"Search within '{}'".format(term.value)
+            return _(u"search_within_placeholder",
+                    default=u"Search within the new '${sterm}'",
+                    mapping={
+                        u'sterm': format(term.value)})
 
 
 class TaxonomySearchTile(GroupedSearchTile):
