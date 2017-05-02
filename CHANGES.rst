@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.2.0 (unreleased)
+1.2.0 (2017-05-02)
 ------------------
 
 - Decorate the app view with IAppView
