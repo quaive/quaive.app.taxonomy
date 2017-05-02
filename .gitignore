@@ -1,3 +1,5 @@
+src/*
+!src/quaive
 .coverage
 *.egg-info
 *.log
@@ -14,7 +16,6 @@ include/
 lib/
 local/
 parts/
-src/*
 test.plone_addon/
 var/
 # files

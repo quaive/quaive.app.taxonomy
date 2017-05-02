@@ -2,10 +2,11 @@ Changelog
 =========
 
 
-1.1.8 (unreleased)
+1.2.0 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Decorate the app view with IAppView
+  [ale]
 
 
 1.1.7 (2016-12-01)

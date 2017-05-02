@@ -1,26 +1,30 @@
 # coding=utf-8
-from Products.CMFPlone.utils import safe_unicode
 from collections import defaultdict
 from json import loads
 from plone import api
 from plone.app.blocks.interfaces import IBlocksTransformEnabled
 from plone.memoize.view import memoize
+from ploneintranet.core import ploneintranetCoreMessageFactory as _
 from ploneintranet.layout.browser.grouped_search import GroupedSearchTile
+from ploneintranet.layout.interfaces import IAppView
 from ploneintranet.search.interfaces import ISiteSearch
 from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
-from ploneintranet.core import ploneintranetCoreMessageFactory as _
+from Products.CMFPlone.utils import safe_unicode
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
-from zope.interface import implements
+from zope.interface import implementer
 from zope.schema.interfaces import IVocabularyFactory
 
 import logging
 
+
 log = logging.getLogger(__name__)
 
 
+@implementer(IBlocksTransformEnabled, IAppView)
 class DocumentBrowserView(Sidebar):
-    implements(IBlocksTransformEnabled)
+
+    app_name = 'document-browser'
 
     def __init__(self, context, request):
         super(DocumentBrowserView, self).__init__(context, request)
@@ -207,9 +211,9 @@ class DocumentBrowserView(Sidebar):
         term = self.current_term
         if term:
             return _(u"search_within_placeholder",
-                    default=u"Search within the new '${sterm}'",
-                    mapping={
-                        u'sterm': format(term.value)})
+                     default=u"Search within the new '${sterm}'",
+                     mapping={
+                         u'sterm': format(term.value)})
 
 
 class TaxonomySearchTile(GroupedSearchTile):
