@@ -5,30 +5,50 @@ Changelog
 1.2.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+
+Breaking changes:
+
+- *add item here*
+
+New features:
+
+- *add item here*
+
+Fixes:
+
+- *add item here*
+
 
 
 1.2.0 (2017-05-02)
 ------------------
 
-- Decorate the app view with IAppView
+Fixes:
+
+- Decorate the app view with IAppView to make the app
+  compatible with ploneintranet master.
   [ale]
 
 
 1.1.7 (2016-12-01)
 ------------------
 
-- Nothing changed yet.
+New features:
+
+- Translation labels.
+  [angeldasangel]
 
 
 1.1.6 (2016-11-21)
 ------------------
 
-- Nothing changed yet.
+- Nothing changed.
 
 
 1.1.5 (2016-11-17)
 ------------------
+
+Fixes:
 
 - Fix sidebar search injection [deroiste]
 - Sidebar Search: search by partial taxonomy terms [deroiste]
@@ -37,30 +57,46 @@ Changelog
 1.1.4 (2016-10-24)
 ------------------
 
-- Nothing changed yet.
+New features:
+
+- Sort by date when grouping by workspace and author [deroiste]
+
+Fixes:
+
+- Fix test setup: import config for docconv
 
 
 1.1.3 (2016-10-14)
 ------------------
 
+Fixes:
+
 - Adapt to new App structure. All parameters come from the App now,
   not the request
 - Adapt to changed search / proto view in ploneintranet
 
+
 1.1.2 (2016-09-09)
 ------------------
 
-- Nothing changed yet.
+Fixes:
+
+- Fix tests: use the app as the search tile context [deroiste]
+- Fix sidebar enlarger target [pilz]
 
 
 1.1.1 (2016-09-08)
 ------------------
 
-- Nothing changed yet.
+Fixes:
+
+- Fix injection target [pilz]
 
 
 1.1 (2016-09-08)
 ----------------
+
+Fixes/New features:
 
 - Sort grouped results by title
 - Add search grouping by workspace and author
