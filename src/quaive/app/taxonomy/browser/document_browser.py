@@ -123,19 +123,20 @@ class DocumentBrowserView(Sidebar):
 
         filters = {}
         searchable_text = ''
+        search_query = safe_unicode(self.search_query)
         if self.vocabulary_name:
             if self.search_query:
-                searchable_text = u'{}*'.format(self.search_query)
+                searchable_text = u'{}*'.format(search_query)
 
                 term_tokens = list(self.flattened_tokens())
                 if self.term_id:
                     term_tokens.append(self.term_id)
 
                 for token in term_tokens:
-                    if token.startswith(self.search_query):
+                    if token.startswith(search_query):
                         term_tokens = [
                             i for i in term_tokens
-                            if i.startswith(self.search_query)
+                            if i.startswith(search_query)
                         ]
                         searchable_text = None
                 filters[self.vocabulary_index] = term_tokens
