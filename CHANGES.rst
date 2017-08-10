@@ -16,8 +16,7 @@ New features:
 
 Fixes:
 
-- *add item here*
-
+- (slc #15736) Don't throw error if search term is unicode [deroiste]
 
 
 1.2.0 (2017-05-02)
