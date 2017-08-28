@@ -5,15 +5,6 @@ Changelog
 1.2.1 (unreleased)
 ------------------
 
-
-Breaking changes:
-
-- *add item here*
-
-New features:
-
-- *add item here*
-
 Fixes:
 
 - (slc #15736) Don't throw error if search term is unicode [deroiste]
