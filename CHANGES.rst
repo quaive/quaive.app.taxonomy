@@ -5,7 +5,7 @@ Changelog
 1.2.2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Public release.
 
 
 1.2.1 (2017-08-28)
