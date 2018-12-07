@@ -54,7 +54,7 @@ setup(
             'plone.testing>=5.0.0',
             'plone.app.contenttypes',
             'plone.app.robotframework[debug]',
-            'ploneintranet[solr]',
+            'ploneintranet',
         ],
     },
     entry_points="""
