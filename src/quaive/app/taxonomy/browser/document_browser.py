@@ -233,18 +233,13 @@ class TaxonomySearchTile(GroupedSearchTile):
                 .format(self.vocabulary_name)
             )
             return []
-        else:
-            pt = api.portal.get_tool('portal_types')
-            types = [
-                t for t in pt.keys() if t not in self._types_not_to_search_for
-            ]
-            return search_util.query(
-                filters={
-                    'portal_type': types,
-                    self.vocabulary_index: safe_unicode(term_id),
-                },
-                step=9999,
-            )
+        return search_util.query(
+            filters={
+                'portal_type': self._types_to_search_for,
+                self.vocabulary_index: safe_unicode(term_id),
+            },
+            step=9999,
+        )
 
     @memoize
     def results_sorted_groups(self):

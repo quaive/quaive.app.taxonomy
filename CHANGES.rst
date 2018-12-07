@@ -2,10 +2,10 @@ Changelog
 =========
 
 
-1.2.3 (unreleased)
+1.3.x (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Update to the latest Quaive (Fixes #6)
 
 
 1.2.2 (2017-11-20)

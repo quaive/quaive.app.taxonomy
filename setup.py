@@ -14,7 +14,7 @@ long_description = '\n\n'.join([
 
 setup(
     name='quaive.app.taxonomy',
-    version='1.2.3.dev0',
+    version='1.3.x.dev0',
     description="A taxonomy browser app for quaive",
     long_description=long_description,
     # Get more from https://pypi.python.org/pypi?%3Aaction=list_classifiers
