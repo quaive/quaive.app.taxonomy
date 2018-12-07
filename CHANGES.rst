@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.3.x (unreleased)
+1.3.0 (2018-12-07)
 ------------------
 
 - Update to the latest Quaive (Fixes #6)
