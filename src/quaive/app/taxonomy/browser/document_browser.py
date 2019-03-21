@@ -248,12 +248,12 @@ class TaxonomySearchTile(GroupedSearchTile):
         groups = super(TaxonomySearchTile, self).results_sorted_groups()
         if groups:
             return groups
-        else:
-            group_by = self.request.get('group-by', 'first-letter')
-            if group_by == 'workspace':
-                return sorted(self.results_by_workspace().keys())
-            elif group_by == 'author':
-                return sorted(self.results_by_author().keys())
+        group_by = self.request.get('group-by', 'first-letter')
+        if group_by == 'workspace':
+            return sorted(self.results_by_workspace().keys())
+        elif group_by == 'author':
+            return sorted(self.results_by_author().keys())
+        return []
 
     @memoize
     def results_grouped(self):
@@ -262,12 +262,12 @@ class TaxonomySearchTile(GroupedSearchTile):
         results = super(TaxonomySearchTile, self).results_grouped()
         if results:
             return results
-        else:
-            group_by = self.request.get('group-by', 'first-letter')
-            if group_by == 'workspace':
-                return self.results_by_workspace()
-            elif group_by == 'author':
-                return self.results_by_author()
+        group_by = self.request.get('group-by', 'first-letter')
+        if group_by == 'workspace':
+            return self.results_by_workspace()
+        elif group_by == 'author':
+            return self.results_by_author()
+        return {}
 
     @memoize
     def results_by_workspace(self):

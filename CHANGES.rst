@@ -5,7 +5,8 @@ Changelog
 1.3.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Return an empty dict instead of None in the results_by_* methods
+  [ale]
 
 
 1.3.0 (2018-12-07)
