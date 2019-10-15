@@ -5,7 +5,8 @@ Changelog
 1.3.2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Remove unittest2 dependency.
+  [thet]
 
 
 1.3.1 (2019-03-27)
