@@ -4,13 +4,14 @@ from plone.app.testing import TEST_USER_NAME
 from plone.app.testing import login
 from quaive.app.taxonomy.setuphandlers import create_taxonomy_app
 from quaive.app.taxonomy.testing import QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
-from unittest2 import TestCase
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.schema.interfaces import IVocabularyFactory
 
+import unittest
 
-class TaxonomyViewsTestBase(TestCase):
+
+class TaxonomyViewsTestBase(unittest.TestCase):
 
     layer = QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 
