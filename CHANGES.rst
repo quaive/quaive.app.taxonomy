@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.3.2 (unreleased)
+1.3.2 (2020-03-27)
 ------------------
 
 - Remove unittest2 dependency.
