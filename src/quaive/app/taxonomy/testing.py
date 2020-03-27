@@ -8,7 +8,7 @@ from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import applyProfile
 from plone.app.testing import setRoles
-from plone.testing import z2
+from plone.testing import zope as zope_testing
 
 import quaive.app.taxonomy
 
@@ -57,7 +57,7 @@ QUAIVE_APP_TAXONOMY_ACCEPTANCE_TESTING = FunctionalTesting(
     bases=(
         QUAIVE_APP_TAXONOMY_FIXTURE,
         REMOTE_LIBRARY_BUNDLE_FIXTURE,
-        z2.ZSERVER_FIXTURE
+        zope_testing.WSGI_SERVER_FIXTURE
     ),
     name='QuaiveAppTaxonomyLayer:AcceptanceTesting'
 )

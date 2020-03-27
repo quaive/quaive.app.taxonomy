@@ -43,7 +43,6 @@ setup(
         'plone.api',
         'ploneintranet',
         'setuptools',
-        'z3c.jbot',
     ],
     extras_require={
         'test': [
