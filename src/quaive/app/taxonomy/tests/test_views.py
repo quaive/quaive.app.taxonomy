@@ -123,7 +123,7 @@ class TestTaxonomySearchTile(TaxonomyViewsTestBase):
         self.request['term-id'] = '1'
         self.request['vocabulary'] = 'testvocab'
         self.assertTrue(self.tile.search_results().total_results == 1)
-        result_obj = self.tile.search_results().results.next().getObject()
+        result_obj = next(self.tile.search_results().results).getObject()
         self.assertEqual(result_obj, self.doc1)
 
     def test_second_level_search_results(self):
@@ -131,5 +131,5 @@ class TestTaxonomySearchTile(TaxonomyViewsTestBase):
         self.request['term-id'] = '1.1'
         self.request['vocabulary'] = 'testvocab'
         self.assertTrue(self.tile.search_results().total_results == 1)
-        result_obj = self.tile.search_results().results.next().getObject()
+        result_obj = next(self.tile.search_results().results).getObject()
         self.assertEqual(result_obj, self.doc1_1)

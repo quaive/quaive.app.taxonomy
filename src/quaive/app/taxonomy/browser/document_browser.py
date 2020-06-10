@@ -172,7 +172,7 @@ class DocumentBrowserView(Sidebar):
             item['cls'] = cls
             item['mime-type'] = ''
             item['url'] = result.url
-            item['id'] = result.getId()
+            item['id'] = result.getId() if callable(result.getId) else result.getId
             item['title'] = result.title
             item['description'] = result.description
             item['dpi'] = (
