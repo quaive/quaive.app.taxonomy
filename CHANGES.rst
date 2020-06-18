@@ -5,7 +5,7 @@ Changelog
 1.3.3 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Python3 compatibility (#9)
 
 
 1.3.2 (2020-03-27)
