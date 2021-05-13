@@ -4,12 +4,12 @@ from json import loads
 from plone import api
 from plone.app.blocks.interfaces import IBlocksTransformEnabled
 from plone.memoize.view import memoize
-from ploneintranet.core import ploneintranetCoreMessageFactory as _
 from ploneintranet.layout.browser.grouped_search import GroupedSearchTile
 from ploneintranet.layout.interfaces import IAppView
 from ploneintranet.search.interfaces import ISiteSearch
 from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 from Products.CMFPlone.utils import safe_unicode
+from quaive.app.taxonomy import _
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
 from zope.interface import implementer
