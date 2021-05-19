@@ -9,7 +9,7 @@ from ploneintranet.layout.interfaces import IAppView
 from ploneintranet.search.interfaces import ISiteSearch
 from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 from Products.CMFPlone.utils import safe_unicode
-from quaive.app.taxonomy import _
+from ploneintranet.core import _
 from zope.component import getUtility
 from zope.component.interfaces import ComponentLookupError
 from zope.interface import implementer
