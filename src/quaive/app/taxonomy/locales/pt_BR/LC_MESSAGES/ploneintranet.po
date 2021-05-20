@@ -20,11 +20,11 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:142
 msgid "Author of this document"
-msgstr ""
+msgstr "Autor deste documento"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:146
 msgid "Date and time of the latest modification"
-msgstr ""
+msgstr "Data e hora da última modificação"
 
 #: quaive/app/taxonomy/browser/document_browser.py:197
 msgid "Document browser"
@@ -32,15 +32,15 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
 msgid "Group by author"
-msgstr ""
+msgstr "Agrupar por autor"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
 msgid "Group by date"
-msgstr ""
+msgstr "Agrupar por data"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
 msgid "Group by first letter"
-msgstr ""
+msgstr "Agrupar pela primeira letra"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
 msgid "Group by workspace"

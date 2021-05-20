@@ -16,49 +16,49 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:111
 msgid "${current_term/title}"
-msgstr ""
+msgstr "${current_term/title}"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:142
 msgid "Author of this document"
-msgstr ""
+msgstr "Author of this document"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:146
 msgid "Date and time of the latest modification"
-msgstr ""
+msgstr "Date and time of the latest modification"
 
 #: quaive/app/taxonomy/browser/document_browser.py:197
 msgid "Document browser"
-msgstr ""
+msgstr "Document browser"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
 msgid "Group by author"
-msgstr ""
+msgstr "Group by author"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
 msgid "Group by date"
-msgstr ""
+msgstr "Group by date"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
 msgid "Group by first letter"
-msgstr ""
+msgstr "Group by first letter"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
 msgid "Group by workspace"
-msgstr ""
+msgstr "Group by workspace"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
 msgid "Information"
-msgstr ""
+msgstr "Information"
 
 #: quaive/app/taxonomy/browser/document_browser.py:310
 msgid "Unknown"
-msgstr ""
+msgstr "Unknown"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:145
 msgid "User not found"
-msgstr ""
+msgstr "User not found"
 
 #. Default: "Search within the new '${sterm}'"
 #: quaive/app/taxonomy/browser/document_browser.py:214
 msgid "search_within_placeholder"
-msgstr ""
+msgstr "search_within_placeholder"

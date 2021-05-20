@@ -20,11 +20,11 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:142
 msgid "Author of this document"
-msgstr ""
+msgstr "Autor dieses Dokuments"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:146
 msgid "Date and time of the latest modification"
-msgstr ""
+msgstr "Datum und Zeit der letzten Änderung"
 
 #: quaive/app/taxonomy/browser/document_browser.py:197
 msgid "Document browser"
@@ -32,31 +32,31 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
 msgid "Group by author"
-msgstr ""
+msgstr "Nach Autor gruppieren"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
 msgid "Group by date"
-msgstr ""
+msgstr "Nach Datum gruppieren"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
 msgid "Group by first letter"
-msgstr ""
+msgstr "Nach 1. Buchstaben gruppieren"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
 msgid "Group by workspace"
-msgstr ""
+msgstr "Nach Arbeitsraum gruppieren"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
 msgid "Information"
-msgstr ""
+msgstr "Information"
 
 #: quaive/app/taxonomy/browser/document_browser.py:310
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:145
 msgid "User not found"
-msgstr ""
+msgstr "Benutzer nicht gefunden"
 
 #. Default: "Search within the new '${sterm}'"
 #: quaive/app/taxonomy/browser/document_browser.py:214
