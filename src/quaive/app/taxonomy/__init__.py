@@ -3,4 +3,4 @@
 
 from zope.i18nmessageid import MessageFactory
 
-_ = MessageFactory('quaive.app.taxonomy')
+_ = MessageFactory('ploneintranet')

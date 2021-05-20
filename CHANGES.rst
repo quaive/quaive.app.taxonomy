@@ -5,7 +5,7 @@ Changelog
 1.4.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Consolidate translations management, refs #quaive/ploneintranet/3907.
 
 
 1.4.0 (2020-06-18)
