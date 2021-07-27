@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.4.1 (unreleased)
+2.0.0 (2021-07-27)
 ------------------
 
 - Consolidate translations management, refs #quaive/ploneintranet/3907.
