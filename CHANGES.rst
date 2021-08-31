@@ -5,7 +5,7 @@ Changelog
 2.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Made compatible with changes in proto (multi-tasking)
 
 
 2.0.0 (2021-07-27)

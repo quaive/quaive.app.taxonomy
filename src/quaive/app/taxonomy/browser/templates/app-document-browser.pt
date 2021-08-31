@@ -9,11 +9,11 @@
   <body>
     <metal:content fill-slot="content">
       <div id="application-body"
-           class="sidebar-normal application- application-document-browser sidebar-left-open sidebar-right-closed"
+           class="sidebar-normal application-body application-document-browser sidebar-left-open sidebar-right-closed"
            tal:define="term_id python:request.get('term-id');
                        current_term view/current_term">
-        <div id="document-body">
-          <div id="document-content">
+        <div id="document-body" class="document-body">
+          <div id="document-content" class="document-content">
             <div class="application-welcome-info" tal:condition="not:term_id">
               <article class="pat-rich" id="boilerplate-document-browser-introduction">
                 <strong>Thank you for using Document browser!</strong> With Document browser you can browse documents based on a taxonomy across workspaces.
