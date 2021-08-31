@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.0.1 (unreleased)
+2.0.1 (2021-08-31)
 ------------------
 
 - Made compatible with changes in proto (multi-tasking)
