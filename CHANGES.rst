@@ -2,7 +2,19 @@ Changelog
 =========
 
 
-1.4.1 (unreleased)
+2.0.2 (unreleased)
+------------------
+
+- Nothing changed yet.
+
+
+2.0.1 (2021-08-31)
+------------------
+
+- Made compatible with changes in proto (multi-tasking)
+
+
+2.0.0 (2021-07-27)
 ------------------
 
 - Consolidate translations management, refs #quaive/ploneintranet/3907.
