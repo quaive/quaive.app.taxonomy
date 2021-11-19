@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 class DocumentBrowserView(Sidebar):
 
     app_name = 'document-browser'
+    title = _("label_title_app_document_browser", default="Document browser")
 
     def __init__(self, context, request):
         super(DocumentBrowserView, self).__init__(context, request)

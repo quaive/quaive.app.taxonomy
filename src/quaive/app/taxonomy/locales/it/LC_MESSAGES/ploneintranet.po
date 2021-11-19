@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2021-11-10 19:37+0000\n"
+"POT-Creation-Date: 2021-11-18 13:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Date and time of the latest modification"
 msgstr ""
 
-#: quaive/app/taxonomy/browser/document_browser.py:197
+#: quaive/app/taxonomy/browser/document_browser.py:198
 msgid "Document browser"
 msgstr ""
 
@@ -50,7 +50,7 @@ msgstr ""
 msgid "Information"
 msgstr ""
 
-#: quaive/app/taxonomy/browser/document_browser.py:310
+#: quaive/app/taxonomy/browser/document_browser.py:311
 msgid "Unknown"
 msgstr ""
 
@@ -58,7 +58,12 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
+#. Default: "Document browser"
+#: quaive/app/taxonomy/browser/document_browser.py:28
+msgid "label_title_app_document_browser"
+msgstr ""
+
 #. Default: "Search within the new '${sterm}'"
-#: quaive/app/taxonomy/browser/document_browser.py:214
+#: quaive/app/taxonomy/browser/document_browser.py:215
 msgid "search_within_placeholder"
 msgstr ""
