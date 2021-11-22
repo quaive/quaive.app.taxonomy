@@ -5,7 +5,7 @@ Changelog
 2.0.2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Translated app tile title.
 
 
 2.0.1 (2021-08-31)
