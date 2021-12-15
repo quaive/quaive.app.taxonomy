@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2021-11-18 13:39+0000\n"
+"POT-Creation-Date: 2021-12-14 12:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,19 +32,19 @@ msgstr ""
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
 msgid "Group by author"
-msgstr ""
+msgstr "Csoportosítás szerző szerint"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
 msgid "Group by date"
-msgstr ""
+msgstr "Dátum szerinti csoportosítás"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
 msgid "Group by first letter"
-msgstr ""
+msgstr "Csoportosítás első betű szerint"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
 msgid "Group by workspace"
-msgstr ""
+msgstr "Csoportosítás munkaterület szerint"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
 msgid "Information"
