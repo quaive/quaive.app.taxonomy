@@ -5,6 +5,7 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13,54 +14,53 @@ msgstr ""
 "Language-Name: es\n"
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: DOMAIN\n"
-"Language: \n"
 
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:144
-msgid "Author of this document"
-msgstr "Autor de este documento"
-
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:148
-msgid "Date and time of the latest modification"
-msgstr "Fecha y hora de la última modificación"
-
-#: quaive/app/taxonomy/browser/document_browser.py:198
-msgid "Document browser"
-msgstr ""
-
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
-msgid "Group by author"
-msgstr "Agrupar por autor"
-
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
-msgid "Group by date"
-msgstr "Agrupar por fecha"
-
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
 msgid "Group by first letter"
 msgstr "Agrupar por primera letra"
 
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
 msgid "Group by workspace"
 msgstr "Agrupar por espacio de trabajo"
 
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
+msgid "Group by author"
+msgstr "Agrupar por autor"
+
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
+msgid "Group by date"
+msgstr "Agrupar por fecha"
+
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
 msgid "Information"
 msgstr "Información"
 
-#: quaive/app/taxonomy/browser/document_browser.py:311
-msgid "Unknown"
-msgstr "Desconocido"
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:144
+msgid "Author of this document"
+msgstr "Autor de este documento"
 
-#: quaive/app/taxonomy/browser/templates/app-document-browser.pt:147
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:147
 msgid "User not found"
 msgstr "Usuario no encontrado"
 
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:148
+msgid "Date and time of the latest modification"
+msgstr "Fecha y hora de la última modificación"
+
 #. Default: Document browser
-#: quaive/app/taxonomy/browser/document_browser.py:28
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:28
 msgid "label_title_app_document_browser"
 msgstr ""
 
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:198
+msgid "Document browser"
+msgstr ""
+
 #. Default: Search within the new '${sterm}'
-#: quaive/app/taxonomy/browser/document_browser.py:215
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:215
 msgid "search_within_placeholder"
 msgstr ""
+
+#: quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:311
+msgid "Unknown"
+msgstr "Desconocido"
