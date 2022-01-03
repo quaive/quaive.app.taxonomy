@@ -108,7 +108,9 @@
                       <em class="highlight">${current_term/value}</em>
                       <a href="${context/absolute_url}?term-id=${current_term/value}#document-body" data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal" class="icon-info-circle iconified pat-inject pat-switch" data-pat-inject="source: #document-body; target: #document-body" i18n:translate="">Information</a>
                     </h4>
-                    <p class="description" i18n:translate="">${current_term/title}</p>
+                    <p class="description"
+                       i18n:comment="INFO: Do not translate this."
+                       i18n:translate="">${current_term/title}</p>
                   </div>
 
                   <label class="item group register has-description"

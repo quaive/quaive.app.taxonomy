@@ -5,6 +5,7 @@ Changelog
 2.0.2 (unreleased)
 ------------------
 
+- Update translations.
 - Translated app tile title.
 
 
