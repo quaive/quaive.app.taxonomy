@@ -2,10 +2,10 @@ Changelog
 =========
 
 
-2.0.3 (unreleased)
+2.0.3 (2022-02-16)
 ------------------
 
-- Nothing changed yet.
+- Update translations.
 
 
 2.0.2 (2022-01-17)
