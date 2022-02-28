@@ -106,7 +106,7 @@
                        tal:condition="python:current_term and not view.search_query">
                     <h4 class="title">
                       <em class="highlight">${current_term/value}</em>
-                      <a href="${context/absolute_url}/${view/__name__}?term-id=${current_term/value}#document-body" data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal" class="icon-info-circle iconified pat-inject pat-switch" data-pat-inject="source: #document-body; target: #document-body" i18n:translate="">Information</a>
+                      <a href="${context/absolute_url}/@@${view/__name__}?term-id=${current_term/value}#document-body" data-pat-switch="body focus-* focus-document &amp;&amp; body sidebar-large sidebar-normal" class="icon-info-circle iconified pat-inject pat-switch" data-pat-inject="source: #document-body; target: #document-body" i18n:translate="">Information</a>
                     </h4>
                     <p class="description"
                        i18n:comment="INFO: Do not translate this."
@@ -117,7 +117,7 @@
                          tal:condition="not:view/search_query"
                          tal:repeat="term view/terms">
                     <input name="" type="radio" />
-                    <a href="${context/absolute_url}/${view/__name__}?term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector; target: #document-selector; history: record">
+                    <a href="${context/absolute_url}/@@${view/__name__}?term-id=${term/value}" class="follow pat-inject" data-pat-inject="source: #document-selector; target: #document-selector; history: record">
                       <strong class="title"><em class="highlight">${term/value}</em></strong>
                       <br/>
                       <dfn class="byline">${term/title}</dfn>

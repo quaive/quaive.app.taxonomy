@@ -190,7 +190,7 @@ class DocumentBrowserView(Sidebar):
     def breadcrumb(self):
         app_obj_url = self.context.absolute_url()
         view_name = self.__name__
-        app_url = f"{app_obj_url}/{view_name}"
+        app_url = f"{app_obj_url}/@@{view_name}"
         if not self.term_id:
             return None
         else:
