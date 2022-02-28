@@ -5,6 +5,7 @@ Changelog
 2.0.4 (unreleased)
 ------------------
 
+- Fixed search box.
 - Fixed sidebar links.
 
 
