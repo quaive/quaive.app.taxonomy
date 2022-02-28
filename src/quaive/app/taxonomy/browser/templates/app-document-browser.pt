@@ -52,9 +52,9 @@
                          value="${term_id}"
                          />
                 </form>
-                <form action="${here/portal_url}/@@search#search-result"
+                <form action="${here/portal_url}/apps/search/@@search#search-result"
                       class="pat-inject pat-autosubmit canvas-toolbar"
-                      data-pat-inject="source: #search-result; target: #search-result;">
+                      data-pat-inject="source: #search-result; target: #search-result;" method="POST">
                   <input type="search"
                          name="SearchableText"
                          size="38"
