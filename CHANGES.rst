@@ -6,6 +6,7 @@ Changelog
 ------------------
 
 - Fixed search box.
+- Fixed sidebar links.
 
 
 2.0.3 (2022-02-16)
