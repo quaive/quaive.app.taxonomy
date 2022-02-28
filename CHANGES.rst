@@ -5,7 +5,7 @@ Changelog
 2.0.3 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Fixed sidebar links.
 
 
 2.0.2 (2022-01-17)
