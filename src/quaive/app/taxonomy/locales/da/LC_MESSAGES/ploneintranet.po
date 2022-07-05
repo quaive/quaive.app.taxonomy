@@ -58,7 +58,7 @@ msgstr "Bruger ikke fundet"
 #. Default: Document browser
 #: quaive/app/taxonomy/browser/document_browser.py:28
 msgid "label_title_app_document_browser"
-msgstr "Titel App Dokument Browser"
+msgstr "Dokument Browser"
 
 #. Default: Search within the new '${sterm}'
 #: quaive/app/taxonomy/browser/document_browser.py:217
