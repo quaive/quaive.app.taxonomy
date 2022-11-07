@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.1.2 (unreleased)
+2.1.2 (2022-11-07)
 ------------------
 
 - Use explicit pat-navigation trigger class on navigation elements which were pre Patternslib 9.2 also initialized.
