@@ -1,12 +1,12 @@
 #
 # SOME DESCRIPTIVE TITLE
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2022.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2023.
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2022-04-07 11:51+0200\n"
+"POT-Creation-Date: 2023-04-21 17:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,54 +14,54 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Lingua 4.14\n"
+"Generated-By: Lingua 4.15.0\n"
 
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
-msgid "Group by first letter"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
-msgid "Group by workspace"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
-msgid "Group by author"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
-msgid "Group by date"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
-msgid "Information"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:144
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:144
 msgid "Author of this document"
 msgstr ""
 
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:147
-msgid "User not found"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/templates/app-document-browser.pt:148
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:148
 msgid "Date and time of the latest modification"
 msgstr ""
 
-#. Default: Document browser
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:28
-msgid "label_title_app_document_browser"
-msgstr ""
-
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:200
+#: ./quaive/app/taxonomy/browser/document_browser.py:200
 msgid "Document browser"
 msgstr ""
 
-#. Default: Search within the new '${sterm}'
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:217
-msgid "search_within_placeholder"
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:42
+msgid "Group by author"
 msgstr ""
 
-#: ./quaive.app.taxonomy/src/quaive/app/taxonomy/browser/document_browser.py:313
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:43
+msgid "Group by date"
+msgstr ""
+
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:40
+msgid "Group by first letter"
+msgstr ""
+
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:41
+msgid "Group by workspace"
+msgstr ""
+
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:109
+msgid "Information"
+msgstr ""
+
+#: ./quaive/app/taxonomy/browser/document_browser.py:313
 msgid "Unknown"
+msgstr ""
+
+#: ./quaive/app/taxonomy/browser/templates/app-document-browser.pt:147
+msgid "User not found"
+msgstr ""
+
+#. Default: Document browser
+#: ./quaive/app/taxonomy/browser/document_browser.py:28
+msgid "label_title_app_document_browser"
+msgstr ""
+
+#. Default: Search within the new '${sterm}'
+#: ./quaive/app/taxonomy/browser/document_browser.py:217
+msgid "search_within_placeholder"
 msgstr ""
