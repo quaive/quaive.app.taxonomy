@@ -5,7 +5,7 @@ Changelog
 2.1.3 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Support for new form styling
 
 
 2.1.2 (2022-11-07)

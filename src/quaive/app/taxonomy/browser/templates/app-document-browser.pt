@@ -53,7 +53,7 @@
                          />
                 </form>
                 <form action="${here/portal_url}/apps/search/@@search#search-result"
-                      class="pat-inject pat-autosubmit canvas-toolbar"
+                      class="pat-form pat-inject pat-autosubmit canvas-toolbar"
                       data-pat-inject="source: #search-result; target: #search-result;" method="POST">
                   <input type="search"
                          name="SearchableText"
