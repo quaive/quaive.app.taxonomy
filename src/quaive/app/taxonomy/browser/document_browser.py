@@ -11,7 +11,7 @@ from ploneintranet.workspace.browser.tiles.sidebar import Sidebar
 from Products.CMFPlone.utils import safe_unicode
 from ploneintranet.core import _
 from zope.component import getUtility
-from zope.component.interfaces import ComponentLookupError
+from zope.interface.interfaces import ComponentLookupError
 from zope.interface import implementer
 from zope.schema.interfaces import IVocabularyFactory
 
