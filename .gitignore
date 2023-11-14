@@ -11,6 +11,7 @@ bin/
 buildout-cache/
 develop-eggs/
 eggs/
+etc/
 htmlcov/
 include/
 lib/
@@ -25,6 +26,7 @@ output.xml
 pip-selfcheck.json
 report.html
 # excludes
+.coverage.*
 !.coveragerc
 !.editorconfig
 !.gitattributes

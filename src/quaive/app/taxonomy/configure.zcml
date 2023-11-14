@@ -8,8 +8,7 @@
 
   <i18n:registerTranslations directory="locales" />
 
-  <includeDependencies package="." />
-
+  <include package="ploneintranet" />
   <include package=".browser" />
 
   <include package="collective.vdexvocabulary" file="meta.zcml" />

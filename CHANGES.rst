@@ -5,6 +5,9 @@ Changelog
 2.1.3 (unreleased)
 ------------------
 
+- Plone 6 compatibility.
+  [thet]
+
 - Support for new form styling
 
 
