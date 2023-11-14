@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Setup tests for this package."""
-from quaive.app.taxonomy.testing import QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 from plone import api
+from quaive.app.taxonomy.testing import QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 
 import unittest
 
@@ -31,14 +31,13 @@ class TestSetup(unittest.TestCase):
 
     def test_browserlayer(self):
         """Test that IQuaiveAppTaxonomyLayer is registered."""
-        from quaive.app.taxonomy.interfaces import IQuaiveAppTaxonomyLayer
         from plone.browserlayer import utils
+        from quaive.app.taxonomy.interfaces import IQuaiveAppTaxonomyLayer
 
         self.assertIn(IQuaiveAppTaxonomyLayer, utils.registered_layers())
 
 
 class TestUninstall(unittest.TestCase):
-
     layer = QUAIVE_APP_TAXONOMY_INTEGRATION_TESTING
 
     def setUp(self):
@@ -55,7 +54,7 @@ class TestUninstall(unittest.TestCase):
 
     def test_browserlayer_removed(self):
         """Test that IQuaiveAppTaxonomyLayer is removed."""
-        from quaive.app.taxonomy.interfaces import IQuaiveAppTaxonomyLayer
         from plone.browserlayer import utils
+        from quaive.app.taxonomy.interfaces import IQuaiveAppTaxonomyLayer
 
         self.assertNotIn(IQuaiveAppTaxonomyLayer, utils.registered_layers())
