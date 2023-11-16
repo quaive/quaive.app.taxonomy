@@ -2,8 +2,8 @@ Changelog
 =========
 
 
-2.1.3 (unreleased)
-------------------
+3.0.0a1 (2023-11-16)
+--------------------
 
 - Plone 6 compatibility.
   [thet]
