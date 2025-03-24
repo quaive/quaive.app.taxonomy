@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2022-04-07 11:51+0200\n"
+"POT-Creation-Date: 2025-03-19 08:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,7 @@ msgstr "Forfatter af dette dokument"
 msgid "Date and time of the latest modification"
 msgstr "Dato og klokkeslæt for den seneste ændring"
 
-#: quaive/app/taxonomy/browser/document_browser.py:200
+#: quaive/app/taxonomy/browser/document_browser.py:195
 msgid "Document browser"
 msgstr "Dokumentbrowser"
 
@@ -47,7 +47,7 @@ msgstr "Gruppér udfra arbejdsområde"
 msgid "Information"
 msgstr "Information"
 
-#: quaive/app/taxonomy/browser/document_browser.py:313
+#: quaive/app/taxonomy/browser/document_browser.py:307
 msgid "Unknown"
 msgstr "Ukendt"
 
@@ -56,11 +56,11 @@ msgid "User not found"
 msgstr "Bruger ikke fundet"
 
 #. Default: Document browser
-#: quaive/app/taxonomy/browser/document_browser.py:28
+#: quaive/app/taxonomy/browser/document_browser.py:27
 msgid "label_title_app_document_browser"
 msgstr "Dokument Browser"
 
 #. Default: Search within the new '${sterm}'
-#: quaive/app/taxonomy/browser/document_browser.py:217
+#: quaive/app/taxonomy/browser/document_browser.py:212
 msgid "search_within_placeholder"
 msgstr "Søg indenfor den nye '${sterm}'"

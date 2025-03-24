@@ -5,7 +5,7 @@ Changelog
 3.0.0a2 (unreleased)
 --------------------
 
-- Nothing changed yet.
+- Update translations
 
 
 3.0.0a1 (2023-11-16)
