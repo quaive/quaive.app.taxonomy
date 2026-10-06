@@ -5,7 +5,7 @@ Changelog
 3.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Update i18n catalogue baseline
 
 
 3.0.0 (2025-06-25)
