@@ -6,6 +6,7 @@ Changelog
 ------------------
 
 - Update i18n catalogue baseline
+- Update translations
 
 
 3.0.0 (2025-06-25)
