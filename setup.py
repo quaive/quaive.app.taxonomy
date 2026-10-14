@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Installer for the quaive.app.taxonomy package."""
 
-from setuptools import find_packages
 from setuptools import setup
 
 
@@ -16,7 +15,7 @@ long_description = "\n\n".join(
 
 setup(
     name="quaive.app.taxonomy",
-    version="3.0.1.dev0",
+    version="4.0.0.dev0",
     description="A taxonomy browser app for quaive",
     long_description=long_description,
     # Get more from https://pypi.org/pypi?%3Aaction=list_classifiers
@@ -35,9 +34,6 @@ setup(
     author_email="pilz@syslab.com",
     url="https://pypi.python.org/pypi/quaive.app.taxonomy",
     license="GPL version 2",
-    packages=find_packages("src", exclude=["ez_setup"]),
-    namespace_packages=["quaive", "quaive.app"],
-    package_dir={"": "src"},
     include_package_data=True,
     zip_safe=False,
     install_requires=[
@@ -45,7 +41,6 @@ setup(
         "collective.vdexvocabulary",
         "plone.api",
         "ploneintranet",
-        "setuptools",
     ],
     extras_require={
         "test": [
