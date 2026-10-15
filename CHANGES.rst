@@ -2,10 +2,12 @@ Changelog
 =========
 
 
-3.0.1 (unreleased)
+4.0.0 (unreleased)
 ------------------
 
 - Update i18n catalogue baseline
+- Switch to PEP 420 native namespace. (Refs. https://github.com/syslabcom/scrum/issues/5328)
+  [ale-rt]
 
 
 3.0.0 (2025-06-25)
