@@ -6,6 +6,7 @@ Changelog
 ------------------
 
 - Update i18n catalogue baseline
+- Update translations
 - Switch to PEP 420 native namespace. (Refs. https://github.com/syslabcom/scrum/issues/5328)
   [ale-rt]
 

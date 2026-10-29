@@ -5,7 +5,6 @@ msgstr ""
 "PO-Revision-Date: 2025-03-24 13:19+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -14,6 +13,7 @@ msgstr ""
 "Language-Name: fr\n"
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: DOMAIN\n"
+"Language: \n"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Author of this document"
@@ -45,7 +45,7 @@ msgstr "Grouper par espace de travail"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Information"
-msgstr "Informations"
+msgstr "Information"
 
 #: quaive/app/taxonomy/browser/document_browser.py
 msgid "Unknown"

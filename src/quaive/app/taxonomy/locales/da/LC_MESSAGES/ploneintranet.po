@@ -5,7 +5,6 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -14,6 +13,7 @@ msgstr ""
 "Language-Name: da\n"
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: DOMAIN\n"
+"Language: \n"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Author of this document"
@@ -29,19 +29,19 @@ msgstr "Dokumentbrowser"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Group by author"
-msgstr "Gruppér udfra forfatter"
+msgstr "Gruppér ud fra forfatter"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Group by date"
-msgstr "Gruppér udfra dato"
+msgstr "Gruppér ud fra dato"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Group by first letter"
-msgstr "Gruppér udfra første bogstav"
+msgstr "Gruppér ud fra første bogstav"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Group by workspace"
-msgstr "Gruppér udfra arbejdsområde"
+msgstr "Gruppér ud fra arbejdsområde"
 
 #: quaive/app/taxonomy/browser/templates/app-document-browser.pt
 msgid "Information"
